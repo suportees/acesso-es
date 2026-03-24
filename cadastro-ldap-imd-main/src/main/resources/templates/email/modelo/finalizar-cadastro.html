@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{email/template}">
+<body>
+  <th:block layout:fragment="conteudo">
+    <p>Agora, você pode utilizar os serviços de TI do Instituto Metrópole Digital com o login <strong>[[${usuarioAD.login}]]</strong> e a senha que você criou no cadastro.</p>
+    <br>
+    <p><strong>Atenção:</strong> Quando sua conta chegar à data de expiração ([[${#dates.format(usuarioAD.dataExpiraCadastro, 'dd/MM/yyyy')}]]), será necessário redefinir a senha.</p>
+    <br>
+    <p>Seguem seus dados abaixo:</p>
+    <br>
+    <table cellspacing="0" cellpadding="0" border="0">
+      <tbody>
+        <tr>
+          <td style="padding-right: 12px"><strong>Login:</strong></td>
+          <td>[[${usuarioAD.login}]]</td>
+        </tr>
+        <tr>
+          <td style="padding-right: 12px"><strong>Nome:</strong></td>
+          <td>[[${usuarioAD.nome}]]</td>
+        </tr>
+
+        <th:block th:insert="~{email/fragmentos/dados-solicitante}"></th:block>
+
+        <tr>
+          <td style="padding-right: 12px"><strong>Data de expiração do cadastro:</strong></td>
+          <td>[[${#dates.format(usuarioAD.dataExpiraCadastro, 'dd/MM/yyyy')}]]</td>
+        </tr>
+      </tbody>
+    </table>
+  </th:block>
+</body>
+</html>

@@ -1,0 +1,56 @@
+.cd-top {
+    display: inline-block;
+    height: 64px;
+    width: 64px;
+    position: fixed;
+    bottom: 48px;
+    right: 48px;
+    color: #fff;
+    box-shadow: 0 6px 16px 2px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    white-space: nowrap;
+    background-color: #0b45ae;
+    visibility: hidden;
+    opacity: 0;
+    -webkit-transition: opacity .3s 0s, visibility 0s .3s;
+    -moz-transition: opacity .3s 0s, visibility 0s .3s;
+    transition: opacity .3s 0s, visibility 0s .3s;
+    border-radius: 50%;
+    font-size: 1.6rem;
+}
+
+.cd-top:hover {
+    color: #fff;
+    background-color: #0095DB;
+}
+
+.cd-top.cd-is-visible, .cd-top.cd-fade-out, .no-touch .cd-top:hover {
+    -webkit-transition: opacity .3s 0s, visibility 0s 0s;
+    -moz-transition: opacity .3s 0s, visibility 0s 0s;
+    transition: opacity .3s 0s, visibility 0s 0s;
+}
+
+
+.cd-top svg {
+    margin-top: 20px;
+}
+
+.cd-top.cd-is-visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+.cd-top.cd-fade-out {
+    opacity: .5;
+}
+
+.no-touch .cd-top:hover {
+    background-color: #e86256;
+    opacity: 1;
+}
+
+.cd-top.fix-footer{
+    position: relative;
+    z-index: 5;
+    float: right;
+}

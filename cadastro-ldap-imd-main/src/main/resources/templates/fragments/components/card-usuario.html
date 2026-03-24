@@ -1,0 +1,79 @@
+<th:block th:fragment="default (usuarioAD, solicitacao)">
+    <div class="d-flex justify-content-between justify-content-md-start mb-4">
+        <div class="d-flex flex-column flex-md-row">
+            <th:block th:if="${usuarioAD.hasVinculoSigaa()}">
+                <span class="text-black-50 order-md-2" title="Matrícula">[[${ usuarioAD.matricula }]]</span>
+                <span class="d-none d-md-inline order-md-1 px-2"> | </span>
+            </th:block>
+            <span title="Nome do usuário" class="font-weight-bold text-secondary-darker order-md-0">[[${ usuarioAD.nome }]]</span>
+            <span class="d-none d-md-inline order-md-3 px-2"> | </span>
+        </div>
+        <span class="text-black-50 ml-3 ml-md-0" th:text="${usuarioAD.tipoVinculo.tipoUsuario.codigo}"/>
+    </div>
+
+    <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start flex-grow-1">
+        <img th:if="${usuarioAD.urlFotoApi != ''}" class="mr-md-4 mb-3 mb-md-0" style="max-height: 126px; border-radius: 0.75rem;" th:src=${usuarioAD.urlFotoApi}></img>
+        <img th:if="${usuarioAD.urlFotoApi == ''}" class="mr-md-4 mb-3 mb-md-0" style="max-height: 126px; border-radius: 0.75rem;" th:src="@{/img/doll.svg}"></img>
+        <div>
+            <table>
+                <tr title="Login" th:if="${usuarioAD.login != null && usuarioAD.login != ''}">
+                    <td class="pb-2"><i class="las la-at fa-1x text-secondary-darker pr-2"></i></td>
+                    <td class="text-secondary-darker">[[ ${usuarioAD.login} ]]</td>
+                </tr>
+                <tr title="E-mail">
+                    <td class="pb-2"><i class="las la-envelope fa-1x text-secondary-darker pr-2"></i></td>
+                    <td class="text-secondary-darker">[[ ${usuarioAD.email} ]]</td>
+                </tr>
+                <tr title="CPF">
+                    <td class="pb-2"><i class="las la-id-card fa-1x text-secondary-darker pr-2"></i></td>
+                    <td class="text-secondary-darker cpf">[[ ${usuarioAD.cpf} ]]</td>
+                </tr>
+                <th:block th:if="${usuarioAD.isDiscente()}">
+                    <tr title="Curso">
+                        <td class="pb-2"><i class="las la-university fa-1x text-secondary-darker pr-2"></i></td>
+                        <td class="text-secondary-darker">[[ ${usuarioAD.curso} ]]</td>
+                    </tr>
+                    <tr title="Nível">
+                        <td class="pb-2"><i class="las la-graduation-cap fa-1x text-secondary-darker pr-2"></i></td>
+                        <td class="text-secondary-darker">[[ ${usuarioAD.nivelDescricao} ]]</td>
+                    </tr>
+                </th:block>
+                <th:block th:if="${usuarioAD.isServidor() && solicitacao == null}">
+                    <tr title="Cargo">
+                        <td class="pb-2"><i class="las la-address-card fa-1x text-secondary-darker pr-2"></i></td>
+                        <td class="text-secondary-darker">[[ ${usuarioAD.cargo} ]]</td>
+                    </tr>
+                    <tr title="Unidade">
+                        <td class="pb-2"><i class="las la-city fa-1x text-secondary-darker pr-2"></i></td>
+                        <td class="text-secondary-darker">[[ ${usuarioAD?.unidade?.nome} ]]</td>
+                    </tr>
+                    <tr title="Setor">
+                        <td class="pb-2"><i class="las la-building fa-1x text-secondary-darker pr-2"></i></td>
+                        <td class="text-secondary-darker">[[ ${!#strings.isEmpty(usuarioAD.setorNome) ? usuarioAD.setorNome : 'Não informado'} ]]</td>
+                    </tr>
+                    <tr title="Sala">
+                        <td class="pb-2"><i class="las la-door-open fa-1x text-secondary-darker pr-2"></i></td>
+                        <td class="text-secondary-darker">[[ ${usuarioAD.sala} ]]</td>
+                    </tr>
+                    <tr title="Ramal">
+                        <td class="pb-2"><i class="las la-phone fa-1x text-secondary-darker pr-2"></i></td>
+                        <td class="text-secondary-darker">[[ ${usuarioAD.ramal} ]]</td>
+                    </tr>
+                </th:block>
+                <tr title="Tipo de Vínculo" th:if="${usuarioAD.hasNotVinculoSigaa()}">
+                    <td class="pb-2"><i class="las la-id-card-alt fa-1x text-secondary-darker pr-2"></i></td>
+                    <td class="text-secondary-darker">[[ ${usuarioAD.tipoVinculo.nome} ]]</td>
+                </tr>
+                <tr title="Nome da empresa" th:if="${usuarioAD.nomeEmpresa != null && usuarioAD.nomeEmpresa != ''}">
+                    <td class="pb-2"><i class="las la-industry fa-1x text-secondary-darker pr-2"></i></td>
+                    <td class="text-secondary-darker">[[ ${usuarioAD.nomeEmpresa} ]]</td>
+                </tr>
+                <tr th:if="${usuarioAD.dn != null && usuarioAD.dn != ''}" title="Diretório">
+                    <td class="pb-2"><i class="las la-folder-open fa-1x text-secondary-darker pr-2"></i></td>
+                    <td class="text-secondary-darker">[[ ${usuarioAD.caminhoDn} ]]</td>
+                </tr>
+            </table>
+            <span th:if="${solicitacao != null and #strings.isEmpty(solicitacao.observacao) == false}" class="d-inline-block mt-3"> <strong class="mr-2">Observações:</strong>[[ ${solicitacao.observacao} ]]</span>
+        </div>
+    </div>
+</th:block>

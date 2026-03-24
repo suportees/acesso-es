@@ -1,0 +1,128 @@
+.dataTables_wrapper {
+  .top-fields-wrapper {
+    align-items: center;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+
+    .dataTables_length {
+      color: #666;
+
+      select {
+        margin-right: 0.25rem;
+        font-size: 1rem;
+        line-height: 1;
+        background-color: transparent;
+
+        &:hover,
+        &:focus,
+        &:active {
+          background-color: #fff;
+        }
+      }
+    }
+
+    .dataTables_filter {
+      input {
+        margin-left: 0;
+        font-size: 1rem;
+        background-color: transparent;
+
+        &:hover,
+        &:focus,
+        &:active {
+          background-color: #fff;
+        }
+      }
+    }
+  }
+
+  .dataTable {
+    border-collapse: separate;
+    border-spacing: 0 .6rem;
+
+    thead {
+      .sorting {
+        &::after,
+        &::before {
+          color: #000;
+        }
+        
+        &.sorting_desc,
+        &.sorting_asc {
+          color: #0045ae;
+
+          &::after,
+          &::before {
+            color: #0045ae;
+          }
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        td {
+          &.dataTables_empty {
+            padding: 2rem 0;
+            background-color: rgba(255, 255, 255, 0.5);
+          }
+        }
+      }
+    }
+  }
+
+  .bottom-info-wrapper {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+
+    .dataTables_info {
+      color: #666;
+      align-items: center;
+    }
+
+    .dataTables_paginate {
+      .paginate_button {
+        &.page-item {
+          margin: 0 .3rem;
+
+          &.disabled {
+            .page-link {
+              opacity: .5;
+            }
+          }
+
+          &.active {
+            .page-link {
+              background-color: #0045ae;
+              border-color: #0045ae;
+            }
+          }
+
+          &:not(.disabled):not(.active) {
+            .page-link {
+              color: #171717;
+
+              &:hover {
+                color: #0045ae
+              }
+
+              &:focus,
+              &:active {
+                color: #003585;
+              }
+            }
+          }
+
+          .page-link {
+            border: none;
+            border-radius: 100px;
+            font-weight: 700;
+            background-color: transparent;
+          }
+        }
+      }
+    }
+  }
+}

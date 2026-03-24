@@ -1,0 +1,39 @@
+<th:block th:if="${usuarioAD.tipoVinculo.tipoUsuario.codigo == 'Servidor'}">
+  <tr>
+    <td style="padding-right: 12px"><strong>Matrícula:</strong></td>
+    <td>[[${usuarioAD.matricula}]]</td>
+  </tr>
+  <tr>
+    <td style="padding-right: 12px"><strong>Cargo:</strong></td>
+    <td>[[${usuarioAD.cargo}]]</td>
+  </tr>
+</th:block>
+
+<th:block th:if="${usuarioAD.tipoVinculo.tipoUsuario.codigo == 'Discente'}">
+  <tr>
+    <td style="padding-right: 12px"><strong>Matrícula:</strong></td>
+    <td>[[${usuarioAD.matricula}]]</td>
+  </tr>
+  <tr>
+    <td style="padding-right: 12px"><strong>Curso:</strong></td>
+    <td>[[${usuarioAD.curso}]]</td>
+  </tr>
+</th:block>
+
+<th:block th:if="${usuarioAD.tipoVinculo.tipoUsuario.codigo == 'Usuário Externo'}">
+  <tr>
+    <td style="padding-right: 12px"><strong>Tipo de Vínculo:</strong></td>
+    <td>[[${usuarioAD.tipoVinculo.tipoUsuario.codigo}]]</td>
+  </tr>
+</th:block>
+
+<th:block th:if="${usuarioAD.tipoVinculo.tipoUsuario.codigo == 'Empresa'}">
+  <tr>
+    <td style="padding-right: 12px"><strong>Tipo de Vínculo:</strong></td>
+    <td>[[${usuarioAD.tipoVinculo.tipoUsuario.codigo}]]</td>
+  </tr>
+  <tr>
+    <td style="padding-right: 12px"><strong>Nome da Empresa:</strong></td>
+    <td>[[${usuarioAD.nomeEmpresa}]]</td>
+  </tr>
+</th:block>

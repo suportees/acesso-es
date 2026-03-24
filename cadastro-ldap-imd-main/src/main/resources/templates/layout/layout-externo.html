@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+	
+<head>
+	<title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE">Acesso IMD</title>
+	<meta charset="UTF-8"></meta>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="description" content="Acesso IMD">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" type="image/png" th:href="@{/img/logotipo.png}" />
+	
+	<link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
+	<link rel="stylesheet" th:href="@{/vendor/fontawesome/css/solid.min.css}">
+	<link rel="stylesheet" th:href="@{/vendor/fontawesome/css/fontawesome.min.css}">
+	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" th:href="@{/css/layout-externo.min.css}">
+</head>
+
+<body class="d-flex flex-column" th:classappend="${animatedBg == true ? ' animated-bg' : ''}">
+	<th:block th:insert="fragments/components/barra-acessibilidade"></th:block>
+	
+	<nav class="navbar navbar-expand-lg">
+		<a class="navbar-brand p-3" th:href="@{/}">
+			<div class="nav-logo"></div>
+		</a>
+	
+		<div class="collapse navbar-collapse" id="navbarSupportedContent">
+			<ul class="navbar-nav mr-auto"></ul>
+
+			<div class="nav position-relative align-items-center" th:if="${#strings.endsWith(@requestInfo.uri, '/processar-login') or #strings.endsWith(@requestInfo.uri, '/processar-cadastro')}">
+				<a class="nav-link text-light" th:href="@{/}" title="Sair">
+					<p class="text-light mb-0" style="font-weight: 600;">Sair <i class="fas fa-power-off ml-3"></i></p>
+				</a>
+			</div>
+		</div>
+	</nav>
+	
+	<input th:if="${not #lists.isEmpty(erros)}" type="hidden" class="msg-error" th:each="error : ${erros}" th:value="${error.conteudo}"/> 	
+	<input th:if="${not #lists.isEmpty(warnings)}" type="hidden" class="msg-warning" th:each="warning : ${warnings}" th:value="${warning.conteudo}"/> 	
+	<input th:if="${not #lists.isEmpty(infos)}" type="hidden" class="msg-info" th:each="info : ${infos}" th:value="${info.conteudo}"/> 	
+	<input th:if="${not #lists.isEmpty(success)}" type="hidden" class="msg-success" th:each="succes : ${success}" th:value="${succes.conteudo}"/>
+	<input th:if="${layoutMensagem != null}" type="hidden" th:classappend="'msg-' + ${layoutMensagem.tipo}" th:value="${layoutMensagem.conteudo}"/>
+	
+
+	<div class="flex-grow-1 d-flex">
+		<th:block layout:fragment="content"></th:block>
+	</div>
+
+	<footer class="d-md-flex justify-content-end">
+		<div class="links-wrapper p-3 pl-5" style="--animation-order: 6;">
+			<span class="link"><a th:href="${@environment.getProperty('urlAutenticacao') + 'authz-server/oauth/authorize?client_id='+@environment.getProperty('clientId')+'&response_type=code&redirect_uri='+@environment.getProperty('urlCadastroAdminApi')}">Área Restrita</a></span>
+			<span class="d-none d-md-inline">|</span>
+			<span class="link"><a th:href="@{/form-reportar-problema}">Reportar um problema</a></span>
+			<span class="d-none d-md-inline">|</span>
+			<span class="creditos">Desenvolvido pela <a href="//dti.imd.ufrn.br" target="_blank">DTI</a>/<a href="//imd.ufrn.br" target="_blank">IMD</a>/<a href="//ufrn.br" target="_blank">UFRN</a></span>
+		</div>
+	</footer>
+
+	<!-- Modal de confirmação -->
+	<th:block th:insert="~{fragments/components/modal :: confirmacao}"></th:block>
+
+	<!-- scripts -->
+	<script th:src="@{/vendor/jquery/jquery.min.js}"></script>
+	<script th:src="@{/vendor/bootstrap/js/bootstrap.min.js}"></script>
+	<script th:src="@{/vendor/fontawesome/js/solid.min.js}"></script>
+	<script th:src="@{/vendor/fontawesome/js/fontawesome.min.js}"></script>
+	<script th:src="@{/js/accessibility.min.js}"></script>
+	<script th:src="@{/js/sweetalert2@8.js}"></script>
+	<script th:src="@{/js/validacao.js}"></script>
+        <script th:src="@{/js/badge.js}"></script>
+	<script>
+		const customSwal = Swal.mixin({
+			customClass: {
+				confirmButton: 'btn btn-primary'
+			},
+			buttonsStyling: false
+		});
+
+		$('.msg-error').each(function() { 
+			customSwal.fire("", $(this).val(),"error").then(() => {
+				acaoFecharAlert();
+			});
+		});
+		
+		$('.msg-warning').each(function() { 
+			customSwal.fire("", $(this).val(),"warning").then(() => {
+				acaoFecharAlert();
+			});
+		});
+		
+		$('.msg-info').each(function() { 
+			customSwal.fire("", $(this).val(),"info").then(() => {
+				acaoFecharAlert();
+			});
+		});
+		
+		$('.msg-success').each(function() { 
+			customSwal.fire("", $(this).val(),"success").then(() => {
+				acaoFecharAlert();
+			});
+		});
+		$('.msg-danger').each(function() { 
+			customSwal.fire("", $(this).val(),"error").then(() => {
+				acaoFecharAlert();
+			});
+		});
+		function acaoFecharAlert(){
+			
+		}
+
+		const swalSucesso = (title, msg) => {
+      customSwal.fire({
+        title: title || 'Ok!',
+        text: msg || 'Sua solicitação foi enviada com sucesso.',
+        type: 'success',
+        confirmButtonText: 'Fechar',
+      })
+    }
+
+		const swalErro = (title, text) => {
+      customSwal.fire({
+        title: title || 'Ops!',
+        text: text || 'Ocorreu um erro ao enviar sua solicitação.',
+        type: 'error',
+        confirmButtonText: 'Fechar',
+      })
+    }
+	</script>
+	
+	<th:block layout:fragment="js"></th:block>
+</body>
+</html>

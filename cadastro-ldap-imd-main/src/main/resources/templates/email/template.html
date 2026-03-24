@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<body>
+  <p th:if="${nomeDestinatario}" style="padding-bottom: 16px">
+    Oi, <span id="full-name-field" style="color: #0191b0;">[[${nomeDestinatario}]]</span>!
+  </p>
+  
+  <th:block layout:fragment="conteudo"></th:block>
+  
+  <p style="padding-top:16px;">Atenciosamente,<br>Equipe <span style="color: #0191b0;">Acesso</span>.</p>
+</body>
+</html>

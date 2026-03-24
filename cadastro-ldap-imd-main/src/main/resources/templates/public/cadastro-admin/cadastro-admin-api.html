@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" th:lang="${#locale.language}" 
+	layout:decorate="~{layout/layout-externo}">
+<head>
+	<title>Cadastro Admin</title>
+</head>
+<body>
+	<th:block layout:fragment="content">
+		<div th:if="${usuario.login}" th:object="${usuario}" class="container">
+			<div class="row flex-grow-1 pb-3 p-sm-3 p-md-2 pb-md-5 mt-md-0">
+				<div class="usuario-info col-12">
+					<div class="usuario-detalhes-wrapper row mt-3">
+						<div class="col-12 col-sm-5 col-md-4 col-xl-3">
+							<div class="row justify-content-center">
+								<div class="col-6 col-sm-12 d-flex justify-content-center">
+									<img th:if="${usuario.urlFotoAPI != null}" th:src="${usuario.urlFotoAPI}" class="img-thumbnail border-0 shadow-sm p-0" style="border-radius: 1rem;" width=200 height=200 alt="Foto do Usuário">
+									<img th:if="${usuario.urlFotoAPI == null}" th:src="@{/img/doll.svg}" class="img-thumbnail border-0 shadow-sm p-0" style="border-radius: 1rem;" width=200 height=200 alt="Foto do Usuário">
+								</div>
+							</div>
+						</div>
+						<div class="col-12 col-sm-7 col-md-8 col-xl-9">
+							<div class="row mt-3 mt-md-0">
+								<div class="col-12">
+									<h1 class="text-primary text-center text-sm-left font-dosis font-weight-bold text-uppercase mb-md-3 mb-lg-4">
+										<span>
+											[[*{#strings.toLowerCase(pessoa.nome)}]]
+										</span>
+									</h1>
+								</div>
+							</div>
+							<div class="row justify-content-center">
+								<div class="col-12 d-flex justify-content-center justify-content-sm-start">
+									<div class="pr-lg-3 pb-lg-3" style="border-radius: 1rem; background-color: #f2faff;">
+										<table>
+											<tr>
+												<td valign="top"><i class="fas fa-at fa-fw" title="Login"></i></td>
+												<td class="w-100"><p class="text-break m-0 mb-2" th:text="*{login}" title="Login"></p></td>
+											</tr>
+											<tr>
+												<td valign="top"><i class="fas fa-fingerprint fa-fw mr-1" title="CPF"></i></td>
+												<td class="w-100"><p class="text-break m-0 mb-2" id="cpf" data-mask="000.000.000-00" th:text="*{pessoa.cpf}" title="CPF"></p></td>
+											</tr>
+											<tr>
+												<td valign="top"><i class="fas fa-envelope fa-fw mr-1" title="E-mail"></i></td>
+												<td class="w-100"><p class="text-break m-0 mb-2" th:text="*{pessoa.email}" title="E-mail"></p></td>
+											</tr>
+											<tr th:if="*{#strings.isEmpty(pessoa.dataNascimento) == false}">
+												<td valign="top"><i class="fas fa-birthday-cake fa-fw mr-1" title="Data de nascimento"></i></td>
+												<td class="w-100"><p class="text-break m-0 mb-2" th:text="*{#dates.format(pessoa.dataNascimento,'dd/MM/yyyy')}" title="Data de nascimento"></p></td>
+											</tr>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		
+			<div class="row justify-content-center">
+				<div class="col-12">
+					<div class="card border-0 shadow-sm p-3 p-sm-5">
+						<h2 class="font-dosis text-center mt-2 mt-sm-0">
+							Solicitação de cadastro para <span class="text-primary">área restrita <i class="fas fa-lock"></i></span>
+						</h2>
+						<p class="text-center mb-4">
+							A solicitação será verificada pelos administradores do Acesso IMD
+						</p>
+	
+						<div class="row justify-content-center">
+							<div class="col-12">
+								<form id="form" method="post" th:action="@{/enviar-solicitacao-cadastro-admin}">
+									<input type="hidden" name="nome" th:value="${usuario.pessoa.nome}">
+									<input type="hidden" name="login" th:value="${usuario.login}">
+									<input type="hidden" id="cpf" name="cpf" th:value="${usuario.pessoa.cpf}">
+									<input type="hidden" name="urlFotoAPI" th:value="${usuario.urlFotoAPI}">
+									<input type="hidden" name="email" th:value="${usuario.pessoa.email}">
+									<input type="hidden" name="dataNascimento" th:value="${usuario.pessoa.dataNascimento}">
+									<input type="hidden" name="senha" th:value="${usuario.senha}">
+									
+									<div class="d-flex flex-column flex-md-row justify-content-md-center">
+										<input type="submit" value="Enviar solicitação" class="btn btn-primary px-4 order-md-1">
+										<a th:href="@{/}" class="btn btn-light shadow-sm order-md-0 px-4 mt-2 mt-md-0 mr-md-2">Cancelar</a>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</th:block>
+
+	<th:block layout:fragment="js">
+		<script th:src="@{/vendor/jqueryMask/jquery.mask.js}"></script>
+
+		<script type="text/javascript">
+			$(document).ready(function () {
+				$('#cpf').mask('000.000.000-00', { reverse: true });
+			});
+		</script>
+	</th:block>
+   
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout-interno}">
+<head>
+	<title>Configurações gerais</title>
+</head>
+
+<body>
+	<th:block layout:fragment="conteudo">
+		<div class="container-fluid">
+			<div class="row mt-4">
+				<div class="col-12">
+					<h1 class="font-weight-bold" th:insert="~{fragments/components/show-in-animation :: page-title}">
+						<th:block th:fragment="text">
+							Configurações gerais
+						</th:block>
+					</h1>
+				</div>
+			</div>
+			
+			<div class="row mt-5">
+				<div class="col-12">
+					<th:block th:insert="~{fragments/components/show-in-animation :: page-content}">
+						<th:block th:fragment="content">
+							<form th:action="@{/admin/dados_configuracao/processar-form-configuracao}" th:object="${dadosConfiguracao}" method="POST" class="pb-4">
+								<input type="hidden" th:field="*{id}" class="form-control" id="id">
+								<div class="form-group">
+									<label class="form-label" for="caminho">Diretório Padrão</label>
+									<input type="text" th:field="*{caminho}" class="form-control input-overlay active col-sm-9 col-md-7 col-xl-5" id="caminho">
+								</div>
+								
+								<div class="form-group">
+									<label class="form-label" for="data">Data de Expiração das Contas</label>
+									<input type="date" th:field="*{dataExpiracao}" th:min="${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}" class="form-control col-sm-9 col-md-7 col-xl-5" id="data">
+								</div>
+		
+								<button onclick="return confirm($(this), 'Estas informações de configurações são essenciais para o funcionamento do sistema. Deseja confirmar essa alteração?');" class="btn btn-primary ripple-effect mt-4" role="button" type="submit">Salvar</button>
+							</form>
+						</th:block>
+					</th:block>
+				</div>
+			</div>
+		</div>
+	</th:block>
+</body>
+</html>

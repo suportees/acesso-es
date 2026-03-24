@@ -1,0 +1,66 @@
+package br.ufrn.imd.acesso.resources;
+
+public class GetServidoresJson {
+	public final static String SERVIDOR_VINCULO_1 = 			 
+	"{\"id-servidor\":5756780,"
+	+ "\"nome\":\"Servidor Teste\","
+	+ "\"cpf\":\"1\","
+	+ "\"cpf-cnpj\":\"1\","
+	+ "\"sexo\":\"M\","
+	+ "\"email\":\"desenv@si.ufrn.br\","
+	+ "\"siape\":1001,"
+	+ "\"id-institucional\":2022,"
+	+ "\"id-ativo\":1,"
+	+ "\"id-situacao\":1,"
+	+ "\"id-categoria\":2,"
+	+ "\"id-lotacao\":6069,"
+	+ "\"lotacao\":\"INSTITUTO METROPOLE DIGITAL\","
+	+ "\"id-unidade-exercicio\":6069,"
+	+ "\"unidade-exercicio\":\"INSTITUTO METROPOLE DIGITAL\","
+	+ "\"tipo-vinculo\":\"SERVIDOR\","
+	+ "\"id-cargo\":701200,"
+	+ "\"cargo\":\"TECNICO DE TI\","
+	+ "\"ativo\":true}";
+	
+	public final static String SERVIDOR_VINCULO_2 = 			 
+	"{\"id-servidor\":999,"
+	+ "\"nome\":\"Servidor Teste\","
+	+ "\"cpf\":\"1\","
+	+ "\"cpf-cnpj\":\"1\","
+	+ "\"sexo\":\"M\","
+	+ "\"email\":\"desenv@si.ufrn.br\","
+	+ "\"siape\":1002,"
+	+ "\"id-institucional\":2022,"
+	+ "\"id-ativo\":1,"
+	+ "\"id-situacao\":1,"
+	+ "\"id-categoria\":2,"
+	+ "\"id-lotacao\":111,"
+	+ "\"lotacao\":\"INSTITUTO DO CÉREBRO\","
+	+ "\"id-unidade-exercicio\":111,"
+	+ "\"unidade-exercicio\":\"INSTITUTO DO CÉREBRO\","
+	+ "\"tipo-vinculo\":\"SERVIDOR\","
+	+ "\"id-cargo\":222,"
+	+ "\"cargo\":\"TECNICO DE TI\","
+	+ "\"ativo\":true}";
+	
+	public final static String SERVIDOR_VINCULO_USUARIO_INFO = 			 
+	"{\"id-servidor\":323938,"
+	+ "\"nome\":\"Usuario Info\","
+	+ "\"cpf\":\"679807418\","
+	+ "\"cpf-cnpj\":\"679807418\","
+	+ "\"sexo\":\"M\","
+	+ "\"email\":\"desenv@si.ufrn.br\","
+	+ "\"siape\":1001,"
+	+ "\"id-institucional\":123,"
+	+ "\"id-ativo\":1,"
+	+ "\"id-situacao\":1,"
+	+ "\"id-categoria\":2,"
+	+ "\"id-lotacao\":6069,"
+	+ "\"lotacao\":\"INSTITUTO METROPOLE DIGITAL\","
+	+ "\"id-unidade-exercicio\":6069,"
+	+ "\"unidade-exercicio\":\"INSTITUTO METROPOLE DIGITAL\","
+	+ "\"tipo-vinculo\":\"SERVIDOR\","
+	+ "\"id-cargo\":701200,"
+	+ "\"cargo\":\"TECNICO DE TI\","
+	+ "\"ativo\":true}";
+}

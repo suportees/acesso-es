@@ -1,0 +1,114 @@
+.sidebar {
+    grid-area: sidebar;
+    height: calc(100vh - 3.2rem);
+    background-color: var(--bg-white);
+    border-radius: 1rem;
+    border :1px solid var(--border-transparent);
+    padding: 1.6rem 1rem;
+    margin: 1.6rem 1rem;
+    box-shadow: 0px 0px 48px -16px rgb(0 0 0 / 20%);
+    overflow: hidden auto;
+    position: sticky;
+    top: 1.6rem;
+    width: 5.6rem;
+
+    @include media-breakpoint-up(lg) {
+        width: auto;
+        padding: 1.6rem;
+        margin: 1.6rem;
+    }
+
+    .logo-area {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 3rem;
+        
+        img {
+            height: 2.2rem;
+            object-fit: contain;
+
+            @at-root .high-contrast #{&} {
+                filter: grayscale(1) brightness(10);
+            }
+        }
+
+        .title {
+            color: #171717;
+            margin-left: .8rem;
+            font-size: 2.4rem;
+            line-height: 4rem;
+            font-weight: 500;
+            font-family: 'Jost', sans-serif;
+        }
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            margin-bottom: .75rem;
+            border-radius: .75rem;
+            transition: box-shadow 200ms;
+
+            &:hover:not(.active) {
+                box-shadow: 0px 0px 30px -12px rgb(0 0 0 / 36%);
+
+                a {
+                    color: var(--text-primary);
+
+                    i, svg {
+                        color: var(--text-primary);
+                    }
+                }
+            }
+
+            &.active {
+                background-color: var(--bg-surface-focusable);
+
+                a {
+                    color: var(--text-primary-darker);
+
+                    i, svg {
+                        color: var(--text-primary-darker);
+                    }
+                }
+            }
+
+            a {
+                display: flex;
+                color: var(--text-secondary-focusable);
+                text-decoration: none;
+                font-size: 1.2rem;
+                font-weight: 600;
+                padding: 1rem;
+
+                i, svg, .fa-layers {
+                    color: var(--text-secondary-lighter-focusable);
+                    height: auto;
+
+                    @include media-breakpoint-up(lg) {
+                        margin-right: 1rem;
+                        width: 32px;
+                    }
+
+                    .fa-layers-counter {
+                        font-size: 3rem;
+                        transform: translate(60%, -30%) scale(0.25);
+                        transform-origin: top;
+
+                        @include media-breakpoint-up(lg) {
+                            transform: translate(45%, -10%) scale(0.25);
+                        }
+                    }
+                }
+
+                i {
+                    font-size: 1.6rem;
+                }
+            }
+        }
+    }
+}

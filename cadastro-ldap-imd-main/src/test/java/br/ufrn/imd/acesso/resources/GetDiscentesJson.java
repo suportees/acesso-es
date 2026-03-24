@@ -1,0 +1,83 @@
+package br.ufrn.imd.acesso.resources;
+
+public class GetDiscentesJson {
+	public final static String DISCENTE = "{\"id-discente\":103486,"
+			+ "\"id-institucional\":1,"
+			+ "\"nome-discente\":\"Discente Teste\","
+			+ "\"cpf-cnpj\":\"00000000001\","
+			+ "\"email\":\"desenv@si.ufrn.br\","
+			+ "\"matricula\":20090100101,"
+			+ "\"id-forma-ingresso\":123456,"
+			+ "\"id-situacao-discente\":1,"
+			+ "\"id-tipo-discente\":1,"
+			+ "\"id-curso\":1,"
+			+ "\"nome-curso\":\"CIENCIAS BIOLOGICAS\","
+			+ "\"sigla-nivel\":\"G\","
+			+ "\"ano-ingresso\":2021,"
+			+ "\"periodo-ingresso\":1,"
+			+ "\"id-unidade\":440}";
+	
+	public final static String DISCENTE_VINCULO_2 = "{\"id-discente\":103486,"
+			+ "\"id-institucional\":1,"
+			+ "\"nome-discente\":\"Discente Teste\","
+			+ "\"cpf-cnpj\":\"00000000001\","
+			+ "\"email\":\"desenv@si.ufrn.br\","
+			+ "\"matricula\":20090100102,"
+			+ "\"id-forma-ingresso\":123456,"
+			+ "\"id-situacao-discente\":1,"
+			+ "\"id-tipo-discente\":1,"
+			+ "\"id-curso\":2,"
+			+ "\"nome-curso\":\"ENGENHARIA DE SOFTWARE\","
+			+ "\"sigla-nivel\":\"G\","
+			+ "\"ano-ingresso\":2020,"
+			+ "\"periodo-ingresso\":1,"
+			+ "\"id-unidade\":6069}";
+	
+	public final static String DISCENTE_VINCULO_INATIVO = "{\"id-discente\":103486,"
+			+ "\"id-institucional\":1,"
+			+ "\"nome-discente\":\"Discente Teste\","
+			+ "\"cpf-cnpj\":\"00000000001\","
+			+ "\"email\":\"desenv@si.ufrn.br\","
+			+ "\"matricula\":20090100101,"
+			+ "\"id-forma-ingresso\":123456,"
+			+ "\"id-situacao-discente\":-1,"
+			+ "\"id-tipo-discente\":1,"
+			+ "\"id-curso\":3,"
+			+ "\"nome-curso\":\"BTI\","
+			+ "\"sigla-nivel\":\"G\","
+			+ "\"ano-ingresso\":2019,"
+			+ "\"periodo-ingresso\":1,"
+			+ "\"id-unidade\":6069}";
+	
+	public final static String DISCENTE_VINCULO_MATRICULA_NULL = "{\"id-discente\":103486,"
+			+ "\"id-institucional\":1,"
+			+ "\"nome-discente\":\"Discente Teste\","
+			+ "\"cpf-cnpj\":\"00000000001\","
+			+ "\"email\":\"desenv@si.ufrn.br\","
+			+ "\"matricula\":null,"
+			+ "\"id-situacao-discente\":-1,"
+			+ "\"id-tipo-discente\":1,"
+			+ "\"id-curso\":3,"
+			+ "\"nome-curso\":\"BTA\","
+			+ "\"sigla-nivel\":\"G\","
+			+ "\"ano-ingresso\":2020,"
+			+ "\"periodo-ingresso\":1,"
+			+ "\"id-unidade\":6069}";
+	
+	public final static String DISCENTE_USUARIO_INFO = "{\"id-discente\":103486,"
+			+ "\"id-institucional\":123,"
+			+ "\"nome-discente\":\"Usuario Info\","
+			+ "\"cpf-cnpj\":\"679807418\","
+			+ "\"email\":\"desenv@si.ufrn.br\","
+			+ "\"matricula\":2019123456,"
+			+ "\"id-situacao-discente\":1,"
+			+ "\"id-tipo-discente\":1,"
+			+ "\"id-curso\":2,"
+			+ "\"nome-curso\":\"BACHARELADO EM TECNOLOGIA DA INFORMAÇÃO\","
+			+ "\"sigla-nivel\":\"G\","
+			+ "\"ano-ingresso\":2019,"
+			+ "\"periodo-ingresso\":1,"
+			+ "\"id-unidade\":6069}";
+	
+
+}

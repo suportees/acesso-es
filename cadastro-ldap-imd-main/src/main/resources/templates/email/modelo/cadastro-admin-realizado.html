@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{email/template}">
+<body>
+  <th:block layout:fragment="conteudo">
+    <p>Agora você pode logar no sistema como administrador com o login <strong>[[ ${login} ]]</strong>.</p>
+    <br>
+    <br>
+    <table cellspacing="0" cellpadding="0" border="0" style="min-width:100%;">
+      <tbody>
+        <tr>
+          <td style="text-align: center;">
+            <th:block th:insert="email/fragmentos/btn-cta(${urlSistema}, 'Acessar o sistema')" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </th:block>
+</body>
+</html>

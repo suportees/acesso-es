@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	th:lang="${#locale.language}">
+
+<head>
+	<title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE">Acesso</title>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" type="image/png" th:href="@{/img/logotipo.png}" />
+	<meta name="msapplication-TileColor" content="#0045ae">
+	<meta name="theme-color" content="#ffffff">
+
+	<!-- Bootstrap -->
+	<link rel="stylesheet"
+		th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
+
+	<!-- LineAwesome -->
+	<link rel="stylesheet" th:href="@{/vendor/lineawesome/css/line-awesome.min.css}">
+
+	<!-- Typography -->
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap"
+		rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&display=swap"
+		rel="stylesheet">
+
+	<!-- Custom -->
+	<link rel="stylesheet" th:href="@{/css/layout-interno.min.css}">
+
+</head>
+<body>
+	<div class="app">
+	
+		<th:block th:replace="~{fragments/components/topbar}"></th:block>
+
+		<th:block th:replace="~{fragments/components/sidebar}"></th:block>
+
+		<th:block layout:fragment="conteudo"></th:block>
+	</div>
+
+	<th:block th:replace="~{fragments/components/footer}"></th:block>
+
+	<input th:if="${not #lists.isEmpty(erros)}" type="hidden" class="msg-error" th:each="error : ${erros}" th:value="${error.conteudo}"/> 	
+	<input th:if="${not #lists.isEmpty(warnings)}" type="hidden" class="msg-warning" th:each="warning : ${warnings}" th:value="${warning.conteudo}"/> 	
+	<input th:if="${not #lists.isEmpty(infos)}" type="hidden" class="msg-info" th:each="info : ${infos}" th:value="${info.conteudo}"/> 	
+	<input th:if="${not #lists.isEmpty(success)}" type="hidden" class="msg-success" th:each="succes : ${success}" th:value="${succes.conteudo}"/>
+	<input th:if="${layoutMensagem != null}" type="hidden" th:classappend="'msg-' + ${layoutMensagem.tipo}" th:value="${layoutMensagem.conteudo}"/>
+	
+	<!-- Modal de confirmação -->
+	<th:block th:insert="~{fragments/components/modal :: confirmacao}"></th:block>
+
+	<!-- SCRIPTS -->
+
+	<!-- jQuery -->
+	<script th:src="@{/vendor/jquery/jquery.min.js}"></script>
+
+	<!-- Popper -->
+	<script th:src="@{/vendor/popper/popper.min.js}"></script>
+
+	<!-- Bootstrap -->
+	<script th:src="@{/vendor/bootstrap/js/bootstrap.min.js}"></script>
+	<script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
+	<!-- FontAwesome -->
+	<script defer th:src="@{/vendor/fontawesome/js/regular.min.js}"></script>
+	<script defer th:src="@{/vendor/fontawesome/js/fontawesome.min.js}"></script>
+	<script th:src="@{/js/sweetalert2@8.js}"></script>
+	<script th:src="@{/js/validacao.js}"></script>
+        <script th:src="@{/js/badge.js}"></script>
+
+	<!-- SweetAlert -->
+	<script type="text/javascript">
+		const customSwal = Swal.mixin({
+			customClass: {
+				confirmButton: 'btn btn-primary'
+			},
+			buttonsStyling: false
+		});
+
+		$('.msg-error').each(function() { 
+			customSwal.fire("", $(this).val(),"error");
+		});
+		$('.msg-warning').each(function() { 
+			customSwal.fire("", $(this).val(),"warning");
+		});
+		$('.msg-info').each(function() { 
+			customSwal.fire("", $(this).val(),"info");
+		});
+		$('.msg-success').each(function() { 
+			customSwal.fire("", $(this).val(),"success");
+		});
+		$('.msg-danger').each(function() { 
+			customSwal.fire("", $(this).val(),"error");
+		});
+	</script>
+
+	<!-- Botão de voltar/cancelar para página anterior se não for a mesma página -->
+	<script type="text/javascript" th:inline="javascript">
+		function voltarPagina(paginaAnteriorFallback) {
+			let paginaAtual = new URL(window.location.href).pathname;
+			let paginaAnteriorHist = new URL(document.referrer).pathname;
+
+			if (paginaAtual === paginaAnteriorHist) {
+				window.location.replace(paginaAnteriorFallback);
+			} else {
+				window.history.back();
+			}
+		}
+	</script>
+
+	<th:block layout:fragment="js"></th:block>
+</body>
+</html>

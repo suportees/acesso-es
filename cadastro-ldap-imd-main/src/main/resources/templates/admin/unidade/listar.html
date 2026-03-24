@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout-interno}">
+<head>
+	<title>Unidades</title>
+</head>
+
+<body>
+	<th:block layout:fragment="conteudo">
+		<div class="container">
+		<div class="row justify-content-center mt-4">
+			<div class="col-12 d-flex justify-content-between fade-up">
+				<h1 class="font-weight-bold">Unidades</h1>
+				<a class="btn btn-primary btn-2x btn-circle btn-md-auto ripple-effect align-self-center" th:href="@{form}">
+					<i class="fas fa-plus fa-xs mr-md-2"></i>
+					<span class="d-none d-md-inline-block">Cadastrar</span>
+				</a>
+			</div>
+		</div>
+		
+		<div class="row justify-content-center mt-5">
+			<div class="col-12">
+				<div class="table-responsive">
+					<table class="table table-striped">
+						<thead>
+							<tr>
+								<th>Nome</th>
+								<th>Caminho no AD</th>
+								<th class="text-right">Ações</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="unidade, iStat : ${unidadeLista}" class="fade-up v-delay-1" th:styleappend="|--animation-order: ${2 + iStat.index}|">
+								<td th:text="${unidade.nome}"></td>
+								<td th:text="${unidade.caminho}"></td>
+								<td class="text-right" style="min-width: 90px;">
+									<a class="btn btn-outline-primary btn-circle border-0 d-inline-flex align-self-center p-2 mb-1" th:href="@{'/admin/unidade/' + ${unidade.id}} + '/editar'" title="Editar"><i class="las la-edit fa-lg"></i></a>
+									<a onclick="return confirm($(this), 'Deseja excluir essa unidade?');" class="btn btn-outline-primary btn-circle border-0 d-inline-flex align-self-center p-2 mb-1 ml-2" th:href="@{'/admin/unidade/' + ${unidade.id}}+ '/remover'" title="Excluir"><i class="las la-trash fa-lg"></i></a>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+		</div>
+	</th:block>
+
+	<th:block layout:fragment="js">
+	</th:block>
+</body>
+</html>

@@ -1,0 +1,113 @@
+// Mixins
+@mixin fadeUpAnimation() {
+  animation: fadeUp .2s ease-out backwards;
+}
+
+@mixin fadeInAnimation() {
+  animation: fadeIn .2s ease-out backwards;
+}
+
+@mixin slideUpAnimation() {
+  animation: slideUp .2s ease-out backwards;
+}
+
+
+// Classes
+.fade-up {
+  @include fadeUpAnimation();
+}
+.fade-in {
+  @include fadeInAnimation();
+}
+.slide-up {
+  @include slideUpAnimation();
+}
+.show-in-scale {
+  animation: show-in-scale .2s both;
+}
+.show-in-fade {
+  animation: show-in-fade .2s both;
+}
+.show-in-slide {
+  animation: show-in-slide .4s cubic-bezier(0,.65,.47,.96) both;
+}
+.show-in-slide-sm {
+  animation: show-in-slide-sm .25s both; /* translateX com menor deslocamento */
+}
+
+// Tempo de delay entre os elementos na sequência do "--animation-order"
+@for $i from 1 through 6 {
+  .v-delay-#{$i} {
+    animation-delay: calc(var(--animation-order) * #{$i} * 25ms);
+  }
+}
+
+
+// Keyframes
+@keyframes fadeUp {
+  from {
+      opacity: 0;
+      transform: translateY(16px);
+  }
+
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes show-in-scale {
+  from { transform: scale(.5); }
+  to   { transform: scale(1); }
+}
+
+@keyframes show-in-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes show-in-slide {
+  from {
+    transform: translateX(12rem);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes show-in-slide-sm {
+  from { transform: translateX(1rem); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes showHomeBlob {
+  0% {
+      background-size: 0;
+      background-position: right -10% bottom 50%;
+  }
+
+  60% {
+      background-size: 76%;
+      background-position: right -60% bottom 100%;
+  }
+
+  100% {
+      background-size: 80%;
+      background-position: right -80% bottom 100%;
+  }
+}

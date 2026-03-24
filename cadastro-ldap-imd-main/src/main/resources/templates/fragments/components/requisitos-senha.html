@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Requisitos da senha</title>
+
+	<th:block th:fragment="style">
+		<link rel="stylesheet" th:href="@{/css/requisitos-senha.min.css}">
+	</th:block>
+</head>
+
+<body>
+	<th:block th:fragment="requisitos">
+		<div class="requisitos-senha" style="display: none;">
+			<div class="requisitos-container">
+				<span>A senha deve conter, no mínimo:</span>
+				<ul class="requisitos">
+					<li class="false lowercase">1 letra minúscula</li>
+					<li class="false uppercase">1 letra maiúscula</li>
+					<li class="false number">1 número</li>
+					<li class="false specialChar">1 caractere especial</li>
+					<li class="false length">8 caracteres</li>
+				</ul>
+			</div>
+		</div>
+	</th:block>
+
+	<th:block th:fragment="scripts">
+		<script type="text/javascript">
+			let inputSenha;
+			let inputConfirmaSenha;
+			let hidePasswRequirementsTimeout;
+
+			function togglePasswordRequirements() {
+				if (inputSenha.get(0) === document.activeElement || inputConfirmaSenha.get(0) === document.activeElement) {
+					clearTimeout(hidePasswRequirementsTimeout);
+					$('.requisitos-senha').show();
+					$('.requisitos-senha').addClass('show');
+				} else {
+					if (senhasSaoIguais() && verificarSenha()) {
+						hidePasswRequirementsTimeout = setTimeout(() => {
+							//$('.requisitos-senha').hide();
+							//$('.requisitos-senha').removeClass('show');
+						}, 10);
+					}
+				}
+			}
+
+			// Checando requisitos da senha
+			function verificarSenha() {
+				let senha = inputSenha.val();
+				let requirementsMatch = {};
+
+				// Verifica cada requisito
+				requirementsMatch['temLetraMinuscula'] = temLetraMinuscula(senha);
+				requirementsMatch['temLetraMaiuscula'] = temLetraMaiuscula(senha);
+				requirementsMatch['temOitoOuMaisCaracteres'] = temOitoOuMaisCaracteres(senha);
+				requirementsMatch['temNumero'] = temNumero(senha);
+				requirementsMatch['temCaracteresEspeciais'] = temCaracteresEspeciais(senha);
+
+				// Verifica se nenhum recebeu false nas checagens acima
+				let allSatisfied = Object.values(requirementsMatch).filter(e => {return e === false}).length === 0;
+				return allSatisfied;
+			}
+
+			// Checagem de cada requisito
+			function temLetraMinuscula(senha) {
+				if (senha.match(/[a-z]/g) !== null) {
+					$('.requisitos-senha li.lowercase').addClass('true').removeClass('false');
+					return true;
+				}
+				$('.requisitos-senha li.lowercase').addClass('false').removeClass('true');
+				return false;
+			}
+			function temLetraMaiuscula(senha) {
+				if (senha.match(/[A-Z]/g) !== null) {
+					$('.requisitos-senha li.uppercase').addClass('true').removeClass('false');
+					return true;
+				}
+				$('.requisitos-senha li.uppercase').addClass('false').removeClass('true');
+				return false;
+			}
+			function temNumero(senha) {
+				if (senha.match(/[0-9]/g) !== null) {
+					$('.requisitos-senha li.number').addClass('true').removeClass('false');
+					return true;
+				}
+				$('.requisitos-senha li.number').addClass('false').removeClass('true');
+				return false;
+			}
+			function temCaracteresEspeciais(senha) {
+				let caracteresSinfo = /[\#\!\@\$\%\&\*\_\-\+\:\;\=\|\\\(\)\{\}\[\]\,\.\?\/]/g;
+				if (senha.match(caracteresSinfo) !== null) {
+					$('.requisitos-senha li.specialChar').addClass('true').removeClass('false');
+					return true;
+				}
+				$('.requisitos-senha li.specialChar').addClass('false').removeClass('true');
+				return false;
+			}
+			function temOitoOuMaisCaracteres(senha) {
+				if (senha.trim().length >= 8) {
+					$('.requisitos-senha li.length').addClass('true').removeClass('false');
+					return true;
+				}
+				$('.requisitos-senha li.length').addClass('false').removeClass('true');
+				return false;
+			}
+			function senhasSaoIguais() {
+				if (inputSenha.val() !== inputConfirmaSenha.val()) {
+					if (inputConfirmaSenha.val() !== '') {
+						$(inputConfirmaSenha).addClass("border-danger");
+						$(`#${inputConfirmaSenha.get(0).id} ~ .senhas-diferentes`).show();
+					}
+					return false;
+				}
+				$(inputConfirmaSenha).removeClass("border-danger");
+				$(`#${inputConfirmaSenha.get(0).id} ~ .senhas-diferentes`).hide();
+				return true;
+			}
+
+			function initRequisitosSenha(_inputSenha, _inputConfirmaSenha) {
+				inputSenha = _inputSenha;
+				inputConfirmaSenha = _inputConfirmaSenha;
+
+				// Checa a validade da senha a cada tecla
+				$(inputSenha.get(0)).on("keyup", verificarSenha);
+
+				// Exibe requisitos da senha
+				$([inputSenha.get(0), inputConfirmaSenha.get(0)]).on("focus blur", togglePasswordRequirements);
+
+				// Checa se as senhas batem
+				$([inputSenha.get(0), inputConfirmaSenha.get(0)]).on("change", senhasSaoIguais);
+			}
+
+			function passwordShowHide(idCampo) {
+				var input = document.getElementById(idCampo);
+				var show_eye = document.getElementById("show_eye_" + idCampo);
+				var hide_eye = document.getElementById("hide_eye_" + idCampo);
+				hide_eye.classList.remove("d-none");
+				if (input.type === "password") {
+					input.type = "text";
+					show_eye.style.display = "none";
+					hide_eye.style.display = "block";
+				} else {
+					input.type = "password";
+					show_eye.style.display = "block";
+					hide_eye.style.display = "none";
+				}
+			}
+		</script>
+	</th:block>
+</body>
+
+</html>

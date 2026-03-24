@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{email/template}">
+<body>
+  <th:block layout:fragment="conteudo">
+    <p><strong>Assunto:</strong></p>
+    <p>[[${problema.titulo}]]</p>
+    <br>
+    <p><strong>Descrição:</strong></p>
+    <p>[[${problema.descricao}]]</p>
+    <br>
+    <p><strong>Dados do remetente:</strong></p>
+    <table>
+      <tbody>
+        <tr>
+          <td style="padding-right: 10px;"><strong>Nome:</strong></td>
+          <td>[[ ${problema.getNome()} ]]</td>
+        </tr>
+        <tr>
+          <td style="padding-right: 10px;"><strong>Matrícula:</strong></td>
+          <td>[[ ${problema.getMatricula()} ]]</td>
+        </tr>
+        <tr>
+          <td style="padding-right: 10px;"><strong>Curso:</strong></td>
+          <td>[[ ${problema.getCurso()} ]]</td>
+        </tr>
+        <tr>
+          <td style="padding-right: 10px;"><strong>E-mail:</strong></td>
+          <td>[[ ${problema.getEmail()} ]]</td>
+        </tr>
+      </tbody>
+    </table>
+  </th:block>
+</body>
+</html>

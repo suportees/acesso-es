@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:th="http://www.thymeleaf.org"
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:sec="http://www.w3.org/1999/xhtml"
+	  layout:decorate="~{layout/layout-interno}">
+<head>
+	<title>Solicitações de cadastro para Admin</title>
+</head>
+
+<body>
+	<th:block layout:fragment="conteudo">
+		<div class="container-fluid">
+			<th:block th:if="${!solicitacaoLista.empty}">
+				<div class="row mt-4">
+					<div class="col-12 fade-up">
+						<h1 class="font-weight-bold">Solicitações de Cadastro para Administrador</h1>
+					</div>
+				</div>
+				<div class="row mt-5">
+					<div class="col-12">
+						<div class="table-responsive">
+							<table id="myTable" class="table table-striped">
+								<thead>
+										<tr>
+											<th>Nome</th>
+											<th>Login</th>
+											<th>Email</th>
+											<th>Status</th>
+											<th class="text-right">Ações</th>
+										</tr>
+								</thead>
+								<tbody>
+									<tr th:each="solicitacao, iStat : ${solicitacaoLista}" class="fade-up v-delay-1" th:styleappend="|--animation-order: ${2 + iStat.index}|">
+										<td th:text="${solicitacao.usuario.pessoa.nome}"></td>
+										<td th:text="${solicitacao.usuario.login}"></td>
+										<td th:text="${solicitacao.usuario.pessoa.email}"></td>
+										<td th:text="${solicitacao.status}"></td>
+										<td class="text-right">
+											<div th:if="${solicitacao.status.codigo == 'SOLICITADO'}" >
+												<a th:if="${usuarioLogado?.permissoes}"
+												   sec:authorize="hasAuthority(T(br.ufrn.imd.acesso.enums.EnumPapel).ADMIN.getCodigo())"
+												   onclick="return confirm($(this), 'Deseja rejeitar essa solicitação?');" class="table-link" th:href="@{/admin/solicitacoesAdmin/rejeitar(id=${solicitacao.id})}"  title="Rejeitar"><i class="lar la-times-circle fa-lg"></i></a>
+												<a href="#" title="Aceitar" id="dropdownMenuButton" class="table-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" ><i class="lar fa-lg la-check-circle la-lg" ></i></a> 			
+												<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+												    <a class="dropdown-item"
+													   th:if="${usuarioLogado?.permissoes}"
+													   sec:authorize="hasAuthority(T(br.ufrn.imd.acesso.enums.EnumPapel).ADMIN.getCodigo())"
+													   onclick="return confirm($(this), 'Deseja aceitar essa solicitação de cadastro?');" th:href="@{/admin/solicitacoesAdmin/aceitar(papel=ADMIN, id=${solicitacao.id})}">Aprovar como Administrador</a>
+												    <a class="dropdown-item" onclick="return confirm($(this), 'Deseja aceitar essa solicitação de cadastro?');" th:href="@{/admin/solicitacoesAdmin/aceitar(papel=GESTOR_PARQUE, id=${solicitacao.id})}">Aprovar como Gestor do Parque</a>
+												 </div>
+											</div>
+										</td>
+									</tr>
+								<tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</th:block>
+			<div class="row mt-4">
+				<div class="col-12 fade-up">
+					<h1 class="font-weight-bold">Usuários do Acesso Cadastrados</h1>
+				</div>
+			</div>
+			
+			<div class="row mt-5">
+				<div class="col-12">
+					<div class="table-responsive">
+						<table id="tabela-usuarios" class="table table-striped">
+							<thead>
+									<tr>
+										<th>Nome</th>
+										<th>Login</th>
+										<th>Email</th>
+										<th>Papel</th>
+										<th class="text-right">Ações</th>
+									</tr>
+							</thead>
+							<tbody>
+								<tr th:each="usuario, iStat : ${usuarioLista}" class="fade-up v-delay-1" th:styleappend="|--animation-order: ${2 + iStat.index}|">
+									<td th:text="${usuario.pessoa.nome}"></td>
+									<td th:text="${usuario.login}"></td>
+									<td th:text="${usuario.pessoa.email}"></td>
+									<td th:text="${usuario.permissoes[0]?.descricao}"></td>			
+									<td class="text-right">
+										<a th:if="${usuario.permissoes}" th:href="@{'/admin/solicitacoesAdmin/editar/' + ${usuario.id}}" title="Editar" sec:authorize="hasAuthority(T(br.ufrn.imd.acesso.enums.EnumPapel).ADMIN.getCodigo())"><i class="far fa-edit"></i></a>
+										<a th:if="${usuarioLogado?.id != usuario?.id}" sec:authorize="hasAuthority(T(br.ufrn.imd.acesso.enums.EnumPapel).ADMIN.getCodigo())" onclick="return confirm($(this), 'Deseja desativar esse usuário?');" title="Desativar usuário" class="table-link" th:href="@{/admin/solicitacoesAdmin/desativar-usuario/{id}(id=${usuario.id})}"><i class="lar la-times-circle fa-lg" ></i></a>
+									</td>
+								</tr>
+							<tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</th:block>
+	
+	<th:block layout:fragment="js">
+		
+ 	</th:block>
+</body>
+</html>

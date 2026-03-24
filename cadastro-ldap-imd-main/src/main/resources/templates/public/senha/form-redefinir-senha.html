@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/layout-externo}">
+
+<head>
+	<title>Redefinir a senha</title>
+	<th:block th:insert="~{fragments/components/requisitos-senha :: style}"></th:block>
+</head>
+
+<body>
+	<th:block layout:fragment="content">
+		<div class="container mt-4">
+			<div class="row justify-content-center">
+				<div class="col-12 col-lg-10 col-xl-8">
+					<div class="card border-0 shadow-sm p-3 p-sm-5">
+						<h2 class="font-dosis text-center py-4 py-md-0">
+							Defina a sua nova senha
+						</h2>
+						<p class="text-center text-primary m-0" title="Login">
+							<i class="fas fa-at fa-fw" title="Login"></i>
+							<span th:text="${drs.login}" title="Login"></span>
+						</p>
+
+						<div class="row justify-content-center">
+							<div class="col-12">
+								<form th:action="@{/processar-redefinir-senha}" method="POST" class="pt-3">
+									<input type="hidden" name="dn" th:value="${drs.dn}">
+									<input type="hidden" name="login" th:value="${drs.login}">
+									<div class="form-row mb-3 mt-3">
+										<div class="input-group col-12 col-md-6">
+											<input type="password" class="form-control" id="senha" name="senha"
+												minlength="8" placeholder="Nova senha" required>
+											<div class="input-group-append">
+												<span class="password input-group-text"
+													onclick="passwordShowHide('senha');">
+													<i class="iconEye fas fa-eye" id="show_eye_senha"></i>
+													<i class="iconEye fas fa-eye-slash d-none" id="hide_eye_senha"></i>
+												</span>
+											</div>
+										</div>
+										<div class="col-12 col-md-6 mt-3 mt-md-0">
+											<div class="input-group">
+												<input type="password" class="form-control" id="confirma-senha"
+													minlength="8" placeholder="Confirme a senha" required>
+												<div class="input-group-append">
+													<span class="password input-group-text"
+														onclick="passwordShowHide('confirma-senha');">
+														<i class="iconEye fas fa-eye" id="show_eye_confirma-senha"></i>
+														<i class="iconEye fas fa-eye-slash d-none"
+															id="hide_eye_confirma-senha"></i>
+													</span>
+												</div>
+											</div>
+											<small class="text-danger senhas-diferentes ml-2" style="display: none;">As
+												senhas não se correspondem</small>
+										</div>
+									</div>
+									<div class="form-row ml-3 mb-3 small">
+										<th:block th:insert="~{fragments/components/requisitos-senha :: requisitos}">
+										</th:block>
+									</div>
+									<div class="d-flex flex-column flex-md-row justify-content-md-center">
+										<input type="submit" class="btn btn-primary px-4 order-md-1" value="Salvar"
+											title="É necessário preencher todos os campos obrigatórios para prosseguir"
+											disabled>
+										<a th:href="@{/}"
+											class="btn btn-light shadow-sm order-md-0 px-4 mt-2 mt-md-0 mr-md-2">Cancelar</a>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</th:block>
+
+	<th:block layout:fragment="js">
+		<th:block th:insert="~{fragments/components/requisitos-senha :: scripts}"></th:block>
+
+		<script type="text/javascript">
+			function formIsValid() {
+				let camposObrigatorios = {};
+				let todosPreenchidos = false;
+
+				// Verifica todos os required ...
+				$('[required]').each(function () {
+					// ... que estejam visíveis e habilitados
+					if (window.getComputedStyle(this).display !== 'none' && this.disabled === false) {
+						camposObrigatorios[this.id] = (this.value.trim().length > 0 && this.checkValidity()) ? true : false;
+					}
+				});
+
+				// Verifica se nenhum foi marcado com false no laço acima
+				todosPreenchidos = Object.values(camposObrigatorios).filter(e => {return e === false}).length === 0;
+
+				if (todosPreenchidos && ($("#senha").val() === $("#confirma-senha").val())) {
+					$('input[type=submit]').prop('disabled', false);
+					return true;
+				} else {
+					$('input[type=submit]').prop('disabled', true);
+					return false;
+				}
+			}
+
+			$(document).ready(function () {
+				// Analisa o form a cada alteração que houver nos campos
+				$('select, input[type=text], input[type=email], input[type=password]').on('input', formIsValid);
+
+				// Inicializa o fragmento de requisitos de senha
+				initRequisitosSenha($("#senha"), $("#confirma-senha"));
+			});
+		</script>
+	</th:block>
+</body>
+
+</html>

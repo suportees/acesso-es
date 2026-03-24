@@ -1,0 +1,14 @@
+<body th:fragment="layout_pagina_inicial">
+    <div class="container-fluid content pb-5">
+        <div class="row h-100">
+            <div class="scene-wrapper d-flex justify-content-center order-md-2 text-center col-12 col-md-5 col-lg-6 col-xl-7">
+                <div class="wireframe-scene"></div>
+            </div>
+            <div class="text-wrapper order-md-1 position-relative col-12 col-md-7 col-lg-6 col-xl-5">
+                <th:block layout:fragment="column-content">
+                    O conteúdo da página será adicionado aqui
+                </th:block>
+            </div>
+        </div>
+    </div>
+</body>

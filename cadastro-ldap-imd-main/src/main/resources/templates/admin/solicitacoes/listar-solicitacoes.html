@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" th:lang="${#locale.language}"
+	layout:decorate="~{layout/layout-interno}">
+<head>
+	<title>Solicitações de cadastro</title>
+</head>
+
+<body>
+	<th:block layout:fragment="conteudo">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-12 d-flex flex-column flex-md-row justify-content-between fade-up">
+					<h1 class="font-weight-bold mb-3">Solicitações de cadastro</h1>
+					<form method="GET" th:action="@{listar-solicitacoes}">
+						<div class="form-row">
+							<div class="col-12 col-xl-6">
+								<input name="q" type="text" class="form-control" minlength="3" placeholder="Pesquise por nome ou login" title="Pesquise por nome ou login">
+							</div>
+							<div class="col-12 col-xl-6 mt-3 mt-xl-0">
+								<div class="d-flex">
+									<select class="form-control pt-0 pb-0 mr-1 mr-xl-3" name="status" title="Filtrar por status">
+										<option value="">Filtrar por status</option>
+										<option th:each="st: ${T(br.ufrn.imd.acesso.enums.EnumStatusSolicitacao).values()}" th:value="${st}" th:text="${st}" th:selected="${st == status}"></option>
+									</select>
+									
+									<button class="btn btn-primary btn-circle btn-xl-auto ripple-effect" type="submit">
+										<i class="fas fa-search fa-xs d-xl-none"></i>
+										<span class="d-none d-xl-inline-block">Buscar</span>
+									</button>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<div class="row mt-5">
+				<div class="col-12 col-xl-6 fade-up v-delay-1 mb-4" th:style="|--animation-order: ${4 + iStat.index}|" th:each="solicitacao, iStat : ${solicitacaoCadastroPage}">
+					<div class="d-flex flex-column bg-white border border-transparent w-100 h-100 px-3 pt-4" style="border-radius: 1rem; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.2);">
+						<div class="d-flex justify-content-between justify-content-md-start mb-4">
+							<div class="d-flex flex-column flex-md-row">
+								<th:block th:if="${solicitacao.usuarioAD.hasVinculoSigaa()}">
+									<span class="text-black-50 order-md-2" title="Matrícula">[[ ${solicitacao.usuarioAD.matricula} ]]</span>
+									<span class="d-none d-md-inline order-md-1 px-2"> | </span>
+								</th:block>
+								<span title="Nome do usuário" class="font-weight-bold text-secondary-darker order-md-0">[[ ${solicitacao.usuarioAD.nome} ]]</span>
+								<span class="d-none d-md-inline order-md-3 px-2"> | </span>
+								
+							</div>
+							<span class="text-black-50 ml-3 ml-md-0" th:text="${solicitacao.usuarioAD.tipoVinculo.tipoUsuario.codigo}"/>
+						</div>
+
+						<div class="d-flex flex-column flex-md-row align-items-center align-items-md-start flex-grow-1">
+							<img th:if="${solicitacao.usuarioAD.urlFotoApi != ''}" class="mr-md-4 mb-3 mb-md-0" style="max-height: 126px; border-radius: 0.75rem;" th:src=${solicitacao.usuarioAD.urlFotoApi}></img>
+							<img th:if="${solicitacao.usuarioAD.urlFotoApi == ''}" class="mr-md-4 mb-3 mb-md-0" style="max-height: 126px; border-radius: 0.75rem;" th:src="@{/img/doll.svg}"></img>
+							<div>
+								<table>
+									<tr title="Login" th:if="${solicitacao.hasVinculoSigaa()}">
+										<td class="pb-2"><i class="las la-at fa-1x text-secondary-darker pr-2"></i></td>
+										<td class="text-secondary-darker">[[ ${solicitacao.usuarioAD.login} ]]</td>
+									</tr>
+									<tr title="E-mail">
+										<td class="pb-2"><i class="las la-envelope fa-1x text-secondary-darker pr-2"></i></td>
+										<td class="text-secondary-darker">[[ ${solicitacao.usuarioAD.email} ]]</td>
+									</tr>
+									<tr title="CPF">
+										<td class="pb-2"><i class="las la-id-card fa-1x text-secondary-darker pr-2"></i></td>
+										<td class="text-secondary-darker cpf">[[ ${solicitacao.usuarioAD.cpf} ]]</td>
+									</tr>
+									<th:block th:if="${solicitacao.isDiscente()}">
+										<tr title="Curso">
+											<td class="pb-2"><i class="las la-university fa-1x text-secondary-darker pr-2"></i></td>
+											<td class="text-secondary-darker">[[ ${solicitacao.curso} ]]</td>
+										</tr>
+										<tr title="Nível">
+											<td class="pb-2"><i class="las la-graduation-cap fa-1x text-secondary-darker pr-2"></i></td>
+											<td class="text-secondary-darker">[[ ${solicitacao.nivelDescricao} ]]</td>
+										</tr>
+									</th:block>
+									<th:block th:if="${solicitacao.isServidor()}">
+										<tr title="Cargo">
+											<td class="pb-2"><i class="las la-address-card fa-1x text-secondary-darker pr-2"></i></td>
+											<td class="text-secondary-darker">[[ ${solicitacao.cargo} ]]</td>
+										</tr>
+									</th:block>
+									<th:block th:if="${solicitacao.hasNotVinculoSigaa()}">
+										<tr title="Tipo de Vínculo">
+											<td class="pb-2"><i class="las la-id-card-alt fa-1x text-secondary-darker pr-2"></i></td>
+											<td class="text-secondary-darker">[[ ${solicitacao.tipoVinculo.nome} ]]</td>
+										</tr>
+										<tr title="Nome da empresa" th:if="${solicitacao.nomeEmpresa != null && solicitacao.nomeEmpresa != ''}">
+											<td class="pb-2"><i class="las la-industry fa-1x text-secondary-darker pr-2"></i></td>
+											<td class="text-secondary-darker">[[ ${solicitacao.nomeEmpresa} ]]</td>
+										</tr>
+									</th:block>
+									<tr th:if="${solicitacao.dn != null && solicitacao.dn != ''}" title="Diretório">
+										<td class="pb-2"><i class="las la-folder-open fa-1x text-secondary-darker pr-2"></i></td>
+										<td class="text-secondary-darker">[[ ${solicitacao.caminhoDn} ]]</td>
+									</tr>
+								</table>
+
+								<span th:if="${solicitacao.observacao != null and #strings.isEmpty(solicitacao.observacao) == false}" class="d-inline-block mt-3"> <strong class="mr-2">Observações:</strong>[[ ${solicitacao.observacao} ]]</span>
+							</div>
+						</div>
+
+						<hr class="w-100" style="border-color:rgba(0, 0, 0, 0.05)" />
+
+						<div class="row mb-3">
+							<div class="col-12 d-flex flex-column flex-sm-row align-items-center justify-content-sm-between">
+								<small class="text-secondary-darker mb-2">Solicitada em: <em>[[ ${#dates.format(solicitacao.dataCriacao,'dd/MM/yyyy')} ]]</em></small>
+								<div class="acoes d-flex">
+									<div class="text-right" th:if="${solicitacao.status.codigo != 'SOLICITADO'}">
+										<span class="badge border-danger text-danger p-2" th:if="${solicitacao.status.codigo == 'REJEITADO'}">
+											Rejeitada
+										</span>
+										<span class="badge border-warning text-warning p-2" th:if="${solicitacao.status.codigo == 'AGUARDANDO'}">
+											Aguardando cadastro
+										</span>
+
+										<div class="input-group"  th:if="${solicitacao.status.codigo == 'FINALIZADO'}">
+											<div class="input-group-prepend">
+												<span class="badge border-success text-success p-2">FINALIZADA</span>
+											</div>
+										</div>
+									</div>
+
+									<div class="dropdown" th:if="${solicitacao.uuidArquivoIdentidade} or ${solicitacao.uuidArquivoComprovante}">
+										<button class="btn-sm border-0 btn-info d-inline-block" style="border-radius: 2rem;" href="#" id="navbarDropdown"
+											role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Baixar anexo..."><i class="las la-download"></i></button>
+										<ul class="dropdown-menu position-absolute" aria-labelledby="navbarDropdown">
+											<li th:if="${solicitacao.uuidArquivoIdentidade}">
+												<a class="dropdown-item" th:href="@{/admin/solicitacoes/download/{id}/identidade(id=${solicitacao.id})}">Documento
+													de identificação</a>
+											</li>
+											<li th:if="${solicitacao.uuidArquivoComprovante}">
+												<a class="dropdown-item"
+													th:href="@{/admin/solicitacoes/download/{id}/comprovante(id=${solicitacao.id})}">Comprovante de necessidade de
+													acesso</a>
+											</li>
+										</ul>
+									</div>
+
+									<div class="d-flex flex-row justify-content-end" th:if="${solicitacao.status.codigo == 'SOLICITADO'}">
+										<div class="ml-2">
+											<button class="btn-sm border-0 btn-danger rejeitar-btn" style="border-radius: 2rem;" data-toggle="modal" data-target="#justificativa-modal" th:data-id="${solicitacao.id}">
+												<i class="las la-ban"></i>
+												Rejeitar
+											</button>
+										</div>
+										<div class="ml-2">
+											<button class="btn-sm border-0 btn-success aceitar-btn" style="border-radius: 2rem;" data-toggle="modal" data-target="#aceitar-modal" 
+												th:data-tipoUsuario="${solicitacao.usuarioAD.tipoVinculo.tipoUsuario}" 
+												th:data-caminho="${caminho}"
+												th:data-dn="${solicitacao.usuarioAD.dn}" 
+												th:data-id="${solicitacao.id}">
+												<i class="las la-check"></i>
+												Aprovar
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div th:if="${#lists.isEmpty(solicitacaoCadastroPage)}">
+				<p>Não foi encontrada nenhuma solicitação de cadastro<p>
+			</div>
+
+			<nav aria-label="Page navigation example" class="mt-2 justify-content-center">
+				<ul class="pagination">
+					<li th:if="${solicitacaoCadastroPage.getPageable().getPageNumber() > 0}" class="page-item"><a class="page-link bg-white text-primary-focusable" th:href="@{listar-solicitacoes(page=${solicitacaoCadastroPage.getPageable().getPageNumber() - 1}, status=${status})}">Anterior</a></li>
+
+					<li th:if="${solicitacaoCadastroPage.totalPages > 1}" class="page-item" th:classAppend="${solicitacaoCadastroPage.getPageable().getPageNumber() == 0 ? 'active' : ''}">
+						<a class="page-link" th:classAppend="${solicitacaoCadastroPage.getPageable().getPageNumber() == 0 ? 'bg-primary-focusable border-primary-focusable border-info' : 'bg-white text-primary-focusable'}" th:href="@{listar-solicitacoes(page=${0}, status=${status})}">
+							1
+						</a>
+					</li>
+					<li class="page-item" th:if="${solicitacaoCadastroPage.getPageable().getPageNumber() - 2 > 1}">
+							<div class="page-link bg-white text-secondary">
+							...
+							</div>
+					</li>
+					<li th:if="${solicitacaoCadastroPage.totalPages > 2}" th:each="i: ${#numbers.sequence(T(java.lang.Math).max(solicitacaoCadastroPage.getPageable().getPageNumber()-2, 1), T(java.lang.Math).min(solicitacaoCadastroPage.getPageable().getPageNumber()+2, solicitacaoCadastroPage.totalPages - 2))}" class="page-item">
+						<a class="page-link" th:classAppend="${solicitacaoCadastroPage.getPageable().getPageNumber() == i ? 'bg-primary-focusable border-primary-focusable border-info' : 'bg-white text-primary-focusable'}" th:href="@{listar-solicitacoes(page=${i}, status=${status})}">
+							[[${i+1}]]
+						</a>
+					</li>
+					<li class="page-item" th:if="${solicitacaoCadastroPage.getPageable().getPageNumber() < solicitacaoCadastroPage.totalPages - 4}">
+						<div class="page-link bg-white text-secondary">
+							...
+							</div>
+					</li>
+					<li th:if="${solicitacaoCadastroPage.totalPages > 1}" class="page-item" th:classAppend="${solicitacaoCadastroPage.getPageable().getPageNumber() == solicitacaoCadastroPage.totalPages - 1 ? 'active' : ''}">
+						<a class="page-link" th:classAppend="${solicitacaoCadastroPage.getPageable().getPageNumber() == solicitacaoCadastroPage.totalPages - 1 ? 'bg-primary-focusable border-primary-focusable border-info' : 'bg-white text-primary-focusable'}" th:href="@{listar-solicitacoes(page=${solicitacaoCadastroPage.totalPages - 1}, status=${status})}">
+							[[${solicitacaoCadastroPage.totalPages}]]
+						</a>
+					</li>
+					<li th:if="${solicitacaoCadastroPage.getPageable().getPageNumber() < solicitacaoCadastroPage.totalPages - 1}" class="page-item"><a class="page-link bg-white text-primary-focusable" th:href="@{listar-solicitacoes(page=${solicitacaoCadastroPage.getPageable().getPageNumber() + 1}, status=${status})}">Próximo</a></li>
+				</ul>
+			</nav>
+		</div>
+
+
+
+		<th:block th:insert="~{fragments/components/modal :: default (
+			id='justificativa-modal',
+			formMethod='post',
+			formAction=@{/admin/solicitacoes/rejeitar},
+			modalTitle=~{:: justificativa-modal-titulo},
+			modalBody=~{:: justificativa-modal-body})}">
+			<th:block th:fragment="justificativa-modal-titulo">Justifique o motivo da rejeição</th:block>
+			<th:block th:fragment="justificativa-modal-body">
+				<input id="id-solicitacao" type="hidden" name="id-solicitacao"></input>
+				<textarea class="col-12 form-control" name="justificativa" rows=6 placeholder="Coloque aqui as observações"></textarea>
+			</th:block>
+		</th:block>
+
+		<th:block th:insert="~{fragments/components/modal :: default (
+			id='aceitar-modal',
+			formMethod='post',
+			formAction=@{/admin/solicitacoes/aceitar},
+			modalTitle=~{:: aceitar-modal-titulo},
+			modalBody=~{:: aceitar-modal-body})}">
+			<th:block th:fragment="aceitar-modal-titulo">Deseja aprovar a solicitação do cadastro?</th:block>
+			<th:block th:fragment="aceitar-modal-body">
+				<input id="id" type="hidden" name="id"></input>
+				<div id="dn" class="form-control-plaintext text-wrap"></div>
+			</th:block>
+		</th:block>
+	</th:block>
+
+	<th:block layout:fragment="js">
+		<script th:src="@{/vendor/jqueryMask/jquery.mask.js}"></script>
+		<script type="text/javascript">
+			$(document).ready(function () {
+				$('.cpf').mask('000.000.000-00', { reverse: true });
+				$('#justificativa-modal').on('show.modal.bs', function(event) {
+					let button = event.relatedTarget;
+					$('#id-solicitacao').val(button.dataset.id);
+				});
+
+				$('#aceitar-modal').on('show.modal.bs', function(event) {
+					let button = event.relatedTarget;
+					$('#id').val(button.dataset.id);
+					$('#caminho').val(button.dataset.caminho);
+
+					$.ajax({
+						type: 'get',
+						url: '../solicitacoes/obter-caminho-usuario?id='+button.dataset.id,
+						success: (data) => {
+								$('#dn').html(`Unidade organizacional: ${data}`);
+								console.log(button.dataset.id)
+						},
+						error: function() {
+							$('#dn').html('Unidade organizacional: A ser definido dependendo da unidade/setor ou do tipo de vínculo');
+						}
+					});
+				});
+				
+			});
+		</script>
+	</th:block>
+</body>
+</html>

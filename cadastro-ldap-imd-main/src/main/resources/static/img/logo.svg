@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="1256.5836mm"
+   height="206.55959mm"
+   viewBox="0 0 1256.5836 206.55959"
+   version="1.1"
+   id="svg8"
+   inkscape:version="0.92.4 (f8dce91, 2019-08-02)"
+   sodipodi:docname="logo.svg">
+  <defs
+     id="defs2">
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath1205-1-1">
+      <rect
+         style="opacity:1;fill:#01758d;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.26458332;stroke-opacity:1"
+         id="rect1207-94-0"
+         width="211.66666"
+         height="129.64583"
+         x="533.40002"
+         y="223.97501" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath2519">
+      <rect
+         style="opacity:1;fill:#01758d;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.26458332;stroke-opacity:1"
+         id="rect2517"
+         width="211.66666"
+         height="129.64583"
+         x="533.40002"
+         y="223.97501" />
+    </clipPath>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.25"
+     inkscape:cx="1927.9822"
+     inkscape:cy="587.59641"
+     inkscape:document-units="mm"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     inkscape:window-width="1920"
+     inkscape:window-height="1015"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1" />
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(468.02991,-10.779731)">
+    <g
+       transform="translate(-965.27616,248.86016)"
+       aria-label="Acesso IMD"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.58333302px;line-height:1.25;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';letter-spacing:0px;word-spacing:0px;fill:#001b2d;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       id="text1982"
+       inkscape:export-filename="/home/npessoa/Dev/DTI/cadastro-ldap-imd/src/main/resources/static/img/logo.png"
+       inkscape:export-xdpi="120"
+       inkscape:export-ydpi="120">
+      <path
+         inkscape:connector-curvature="0"
+         d="m 902.74934,-77.011322 h 21.1328 L 874.75289,-202.90501 H 859.76125 L 810.632,-77.011322 h 20.95218 l 10.47609,-28.538308 h 50.3936 z m -54.36729,-46.058668 18.96533,-51.65795 18.78471,51.65795 z"
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'HK Grotesk';-inkscape-font-specification:'HK Grotesk Semi-Bold'"
+         id="path2455" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 973.09887,-75.385722 c 17.15911,0 30.70573,-9.211733 36.66633,-25.828978 l -16.97851,-6.5024 c -2.70933,9.934222 -10.29546,16.075378 -19.68782,16.075378 -16.61724,0 -23.11964,-14.088538 -23.11964,-29.622048 0,-15.53351 6.68302,-30.16391 22.93902,-30.16391 9.7536,0 17.15911,6.32178 20.04907,16.256 l 17.70098,-6.86364 c -6.8637,-17.33974 -20.59094,-25.64836 -37.75005,-25.64836 -28.35769,0 -41.90436,22.93902 -41.90436,46.41991 0,23.842137 14.08854,45.878048 42.08498,45.878048 z"
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'HK Grotesk';-inkscape-font-specification:'HK Grotesk Semi-Bold'"
+         id="path2457" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 1101.7358,-123.79248 c 0,-23.30026 -12.6436,-43.8912 -40.2788,-43.8912 -28.3577,0 -41.3625,22.7584 -41.3625,46.60054 0,24.383996 13.3661,45.697418 42.8075,45.697418 14.6304,0 25.829,-4.696178 35.9438,-15.714133 l -13.0048,-11.198575 c -6.683,7.58613 -14.0885,10.114841 -22.7584,10.114841 -15.1723,0 -23.6615,-9.211731 -24.384,-23.480891 h 62.4953 c 0.3612,-2.70933 0.5419,-5.41866 0.5419,-8.128 z m -63.0372,-6.86364 c 1.2644,-11.01796 8.4893,-21.49405 22.7584,-21.49405 13.1854,0 22.0359,8.48925 22.3972,21.1328 v 0.36125 z"
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'HK Grotesk';-inkscape-font-specification:'HK Grotesk Semi-Bold'"
+         id="path2459" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 1149.6797,-75.385722 c 16.9785,0 33.7763,-9.031111 33.7763,-28.899558 0,-32.87324 -48.2261,-23.11964 -48.2261,-39.19502 0,-5.41867 5.238,-9.21173 13.5467,-9.21173 10.2954,0 15.8947,5.59929 19.3265,11.92106 l 14.4498,-7.94737 c -6.5024,-12.28232 -18.0622,-18.96534 -33.0538,-18.96534 -17.5204,0 -31.9702,9.03111 -31.9702,25.64836 0,32.512 47.6843,20.95218 47.6843,38.83378 0,6.321773 -5.5993,12.101685 -16.256,12.101685 -12.6436,0 -18.6041,-7.947378 -21.3134,-15.352885 l -14.9917,6.683018 c 4.335,13.907911 18.6041,24.384 37.0276,24.384 z"
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'HK Grotesk';-inkscape-font-specification:'HK Grotesk Semi-Bold'"
+         id="path2461" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 1231.5241,-75.385722 c 16.9785,0 33.7764,-9.031111 33.7764,-28.899558 0,-32.87324 -48.2261,-23.11964 -48.2261,-39.19502 0,-5.41867 5.238,-9.21173 13.5466,-9.21173 10.2955,0 15.8948,5.59929 19.3266,11.92106 l 14.4498,-7.94737 c -6.5024,-12.28232 -18.0622,-18.96534 -33.0539,-18.96534 -17.5203,0 -31.9701,9.03111 -31.9701,25.64836 0,32.512 47.6842,20.95218 47.6842,38.83378 0,6.321773 -5.5992,12.101685 -16.256,12.101685 -12.6435,0 -18.604,-7.947378 -21.3134,-15.352885 l -14.9916,6.683018 c 4.3349,13.907911 18.6041,24.384 37.0275,24.384 z"
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'HK Grotesk';-inkscape-font-specification:'HK Grotesk Semi-Bold'"
+         id="path2463" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 1321.1522,-75.385722 c 26.7321,0 43.8912,-20.771556 43.8912,-46.239288 0,-25.64836 -17.1591,-46.05867 -43.8912,-46.05867 -26.9127,0 -44.0718,20.41031 -44.0718,46.05867 0,25.467732 17.1591,46.239288 44.0718,46.239288 z m 0,-16.256 c -17.3397,0 -25.4677,-13.546668 -25.4677,-29.983288 0,-16.43662 8.128,-29.80267 25.4677,-29.80267 17.1591,0 25.2871,13.36605 25.2871,29.80267 0,16.256 -7.9473,29.983288 -25.2871,29.983288 z"
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'HK Grotesk';-inkscape-font-specification:'HK Grotesk Semi-Bold'"
+         id="path2465" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 1435.1475,-77.011322 h 25.4677 V -202.90501 h -25.4677 z"
+         style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-family:'HK Grotesk';-inkscape-font-specification:'HK Grotesk Ultra-Bold'"
+         id="path2467" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 1585.3856,-202.90501 -29.9833,84.71182 -29.622,-84.71182 h -36.3051 v 125.893688 h 25.4678 v -89.407998 l 28.3577,78.20942 h 24.5646 l 28.5383,-78.75129 v 89.949868 h 25.4677 V -202.90501 Z"
+         style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-family:'HK Grotesk';-inkscape-font-specification:'HK Grotesk Ultra-Bold'"
+         id="path2469" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 1650.6947,-77.011322 h 37.0275 c 42.8075,0 66.1077,-21.855289 66.1077,-61.953418 0,-40.82063 -24.0227,-63.94027 -65.9271,-63.94027 h -37.2081 z m 25.4677,-23.480888 v -79.11253 h 11.1986 c 26.7321,0 40.8206,10.47608 40.8206,39.55626 0,29.98329 -14.2692,39.55627 -42.9881,39.55627 z"
+         style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-family:'HK Grotesk';-inkscape-font-specification:'HK Grotesk Ultra-Bold'"
+         id="path2471" />
+    </g>
+    <g
+       transform="translate(-965.27616,248.86016)"
+       id="g2505">
+      <rect
+         inkscape:export-ydpi="120"
+         inkscape:export-xdpi="120"
+         inkscape:export-filename="/home/npessoa/Dev/DTI/cadastro-ldap-imd/src/main/resources/static/img/logo.png"
+         rx="18.708866"
+         style="opacity:1;fill:#001b2d;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.26458332;stroke-opacity:1"
+         id="rect2076-78-3"
+         width="192.56999"
+         height="123.53009"
+         x="522.31732"
+         y="-238.08043"
+         ry="18.708866" />
+      <path
+         inkscape:export-ydpi="120"
+         inkscape:export-xdpi="120"
+         inkscape:export-filename="/home/npessoa/Dev/DTI/cadastro-ldap-imd/src/main/resources/static/img/logo.png"
+         style="fill:#0191b0;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="m 579.5581,-114.55231 77.8512,9.7e-4 -32.2404,-84.95186 h -13.076 z"
+         id="path2080-4-2"
+         inkscape:connector-curvature="0"
+         sodipodi:nodetypes="ccccc" />
+      <circle
+         inkscape:export-ydpi="120"
+         inkscape:export-xdpi="120"
+         inkscape:export-filename="/home/npessoa/Dev/DTI/cadastro-ldap-imd/src/main/resources/static/img/logo.png"
+         style="opacity:1;fill:#0191b0;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.26458332;stroke-opacity:1"
+         id="circle2078-5-0"
+         r="25.818644"
+         cy="-190.91409"
+         cx="618.60223" />
+      <g
+         inkscape:export-ydpi="120"
+         inkscape:export-xdpi="120"
+         inkscape:export-filename="/home/npessoa/Dev/DTI/cadastro-ldap-imd/src/main/resources/static/img/logo.png"
+         id="g2086-0-6"
+         transform="matrix(0.63591279,0,0,0.63591279,137.6775,-248.98978)"
+         style="fill:#1b8096;fill-opacity:1;stroke-width:1.57254267">
+        <path
+           clip-path="url(#clipPath1205-1-1)"
+           sodipodi:nodetypes="sssssssss"
+           inkscape:connector-curvature="0"
+           id="path2082-3-1"
+           d="m 600.73378,238.26253 h 309.5555 c 9.89947,0 17.86908,8.02428 17.86908,17.99166 v 67.73334 c 0,9.96738 -7.96961,17.99166 -17.86908,17.99166 H 552.90772 c -9.89947,0 -12.83615,-9.60574 -8.40897,-18.52083 l 35.21259,-70.90834 c 4.42718,-8.91509 11.12298,-14.28749 21.02244,-14.28749 z"
+           style="opacity:1;fill:#1b8096;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.35900065;stroke-opacity:1"
+           transform="translate(22.94571)" />
+        <path
+           transform="matrix(-1,0,0,1,1489.6041,0)"
+           style="opacity:1;fill:#1b8096;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.35900065;stroke-opacity:1"
+           d="m 600.73378,238.26253 h 309.5555 c 9.89947,0 17.86908,8.02428 17.86908,17.99166 v 67.73334 c 0,9.96738 -7.96961,17.99166 -17.86908,17.99166 H 552.90772 c -9.89947,0 -12.83615,-9.60574 -8.40897,-18.52083 l 35.21259,-70.90834 c 4.42718,-8.91509 11.12298,-14.28749 21.02244,-14.28749 z"
+           id="path2084-6-5"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="sssssssss"
+           clip-path="url(#clipPath1205-1-1)" />
+      </g>
+    </g>
+  </g>
+</svg>

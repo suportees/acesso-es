@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/layout-interno}">
+
+<head>
+	<title th:text="${unidade.id != null ? 'Editar Unidade' : 'Nova Unidade'}">Nova/Editar Unidade</title>
+</head>
+
+<body>
+	<th:block layout:fragment="conteudo">
+		<div class="container-fluid">
+			<div class="row mt-4">
+				<div class="col-12">
+					<h1 class="font-weight-bold" th:insert="~{fragments/components/show-in-animation :: page-title}">
+						<th:block th:fragment="text"
+							th:text="${unidade.id != null ? 'Editar Unidade' : 'Nova Unidade'}">
+							Nova/Editar Unidade
+						</th:block>
+					</h1>
+				</div>
+			</div>
+
+			<div class="row mt-5">
+				<div class="col-12">
+					<th:block th:insert="~{fragments/components/show-in-animation :: page-content}">
+						<th:block th:fragment="content">
+							<form id="form" th:action="@{/admin/unidade/salvar}" th:object="${unidade}" method="POST"
+								class="pb-4">
+								<input type="hidden" th:field="*{id}" class="form-control" id="id">
+
+								<div class="form-group">
+									<label class="form-label" for="nome">Nome</label>
+									<input type="text" th:field="*{nome}"
+										class="form-control col-sm-9 col-md-7 col-xl-5" id="nome">
+								</div>
+
+								<div class="form-group">
+									<label class="form-label" for="diretorio">Diretório Padrão</label>
+									<input type="text" th:field="*{caminho}"
+										class="form-control col-sm-9 col-md-7 col-xl-5" id="diretorio">
+								</div>
+
+								<div class="form-group d-flex mt-4">
+									<button class="btn btn-primary ripple-effect" role="button"
+										type="submit">Salvar</button>
+									<button type="button" th:onclick="voltarPagina([[@{/admin/unidade/listar}]])"
+										class="btn btn-light ml-3">Cancelar</button>
+								</div>
+							</form>
+						</th:block>
+					</th:block>
+				</div>
+			</div>
+		</div>
+
+	</th:block>
+	<th:block layout:fragment="js">
+		<script type="text/javascript" th:inline="javascript">
+			$(document).ready(function () {
+				$("button[type=submit]").on('click', function (event) {
+					event.preventDefault();
+					$.ajax({
+						type: 'get',
+						url: '/acesso/admin/usuarioAD/validar-ou',
+						data: {
+							'caminho': $("#diretorio").val()
+						},
+						success: (data) => {
+							let err = 'erro_operacao';
+							switch (data.status) {
+								case "success":
+									$("form").submit();
+									break;
+								case "warning":
+									if (confirm($(this), data.mensagem)) {
+										$("form").submit();
+									}
+									break;
+								case "error":
+									Swal.fire("", data.mensagem, "error");
+									break;
+								default:
+									$("form").submit();
+							}
+						}
+					});
+
+				});
+			});
+		</script>
+	</th:block>
+</body>
+
+</html>

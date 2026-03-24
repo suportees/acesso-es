@@ -1,0 +1,128 @@
+@import '../utilities/mixins';
+@import '../base/colors';
+
+
+html {
+  body {
+    background: linear-gradient(90deg, #001b2dff, #0191b0);
+    animation: none;
+  
+    .nav-logo {
+      background-image: url(../img/logo-negativo.svg);
+    }
+  
+    input[type=text],
+    input[type=date],
+    input[type=email],
+    input[type=number],
+    input[type=password],
+    select,
+    textarea {
+      &.form-control,
+      &.form-select {
+        background-color: var(--decorative-surface-lighter);
+      }
+    }
+  
+    .content {
+      .scene-wrapper {
+        .wireframe-scene {
+          width: 50%;
+          padding-top: 70%;
+          position: relative;
+
+          &::before {
+            background-image: url(../img/scene-no-blob.svg);
+            filter: saturate(0) opacity(0.5);
+          }
+        }
+      }
+    }
+  
+    footer {
+      .links-wrapper {
+        background-color: transparent;
+
+        a {
+          color: #fff !important;
+        }
+    
+        span {
+          color: #fff;
+        }
+      }
+    }
+  }
+}
+
+@include media-breakpoint-up(sm) {
+  html {
+    body {
+      .content {
+        .scene-wrapper {
+          .wireframe-scene {
+            width: 40%;
+            padding-top: 40%;
+        }
+        }
+      }
+    }
+  }
+}
+
+@include media-breakpoint-up(md) {
+  html {
+    body {
+      .content {
+        .scene-wrapper {
+          .wireframe-scene {
+            width: 90%;
+          }
+        }
+      }
+    }
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  html {
+    body {
+      .content {
+        .scene-wrapper {
+          .wireframe-scene {
+            width: 70%;
+            padding-top: initial;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 1600px) {
+  html {
+    body {
+      .content {
+        .scene-wrapper {
+          .wireframe-scene {
+            width: 60%;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 2000px) {
+  html {
+    body {
+      .content {
+        .scene-wrapper {
+          .wireframe-scene {
+            width: 50%;
+          }
+        }
+      }
+    }
+  }
+}

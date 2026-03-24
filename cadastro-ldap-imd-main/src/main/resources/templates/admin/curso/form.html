@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout-interno}">
+	<body>
+		<th:block layout:fragment="conteudo">
+			<div class="container-fluid">
+				<form th:action="@{/processar-form-data}" th:object="${dataFimSemestre}" method="POST" class="pb-4">
+					<input type="date" th:field="*{data}" class="form-control" id="data">
+					<button type="submit">Salvar</button>
+				</form>
+			</div>
+		</th:block>
+	</body>
+</html>

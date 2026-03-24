@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+		xmlns:th="http://www.thymeleaf.org"
+		xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+		th:lang="${#locale.language}" 
+		layout:decorate="~{layout/layout-externo}">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dados do usuário</title>
+    <script
+	  src="https://code.jquery.com/jquery-3.4.1.min.js"
+	  integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
+	  crossorigin="anonymous"></script>
+    <script>
+	    $(document).ready(function(){
+	
+	    	$( "#form" ).submit(function( event ) {
+	    		if($("#senha").val() == $("#confirma-senha").val()){	
+	    			return;
+	    		}
+	    		event.preventDefault();
+	    		alert("As senhas não se correspondem")
+	    	});
+	
+	    });
+    </script>
+</head>
+<body>
+	<th:block layout:fragment="content">
+		<h2>Alteração de senha</h2>
+		<form id="form" method="post" th:object="${usuarioAD}" th:action="@{/processar-alterar-senha}">
+		<input  type="hidden" th:field="*{login}">
+		<input  type="hidden" th:field="*{matricula}">
+		<input  type="hidden" th:field="*{nome}">
+		<input  type="hidden" th:field="*{curso}">
+		<input  type="hidden" th:field="*{nivel}">
+		<input  type="hidden" th:field="*{email}">
+		<input  type="hidden" th:field="*{idCurso}">
+		<table>
+			<tr>
+				<td>Senha atual:</td>
+				<td><input id=senhaAtual type="password" name="senhaAtual" required></td>
+			</tr>
+			<tr>
+				<td>Nova senha:</td>
+				<td><input id=senha type="password" th:field="*{senha}" required></td>
+			</tr>
+			<tr>
+				<td>Confirme a senha:</td>
+				<td><input id=confirma-senha type="password" required></td>
+			</tr>
+			<tr>
+				<td colspan=2><button type="submit">Alterar senha</button></td>
+			</tr>
+		</table>
+		</form>
+	</th:block>
+</body>
+
+</html>

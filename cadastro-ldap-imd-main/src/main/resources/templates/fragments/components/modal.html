@@ -1,0 +1,49 @@
+<th:block th:fragment="default (id, formMethod, formAction, modalTitle, modalBody)">
+  <div class="modal fade" th:id="${id}" tabindex="-1" th:aria-labelledby="|${id}-modal-title|" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 th:id="|${id}-modal-title|" class="modal-title">
+            <th:block th:replace="${modalTitle}"></th:block>
+          </h4>
+        </div>
+
+        <div class="modal-body">
+          <form class="form" th:method="${formMethod}" th:action="${formAction}">
+            <div class="pb-2 mb-4" th:if="${modalBody != null}">
+              <th:block th:replace="${modalBody}"></th:block>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-light" data-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Confirmar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</th:block>
+
+<th:block th:fragment="confirmacao">
+  <div class="modal fade" id="confirmacao" tabindex="-1" aria-labelledby="titulo-confirmacao" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 id="titulo-confirmacao" class="modal-title">
+            <span class="glyphicon glyphicon-question-sign"></span>
+          </h4>
+        </div>
+
+        <div class="modal-body">
+          <div class="texto-confirmacao mb-4">Deseja realmente remover esse registro?</div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-dismiss="modal" onclick="$('#confirmacao').modal('hide');">Cancelar</button>
+            <button type="button" class="btn btn-primary ok-confirmacao">Confirmar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</th:block>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout-interno}">
+<head>
+  <title>Tipos de Vínculos</title>
+  <style>
+  	td{
+  		color: unset !important;
+  	}
+
+  </style>
+</head>
+
+<body>
+<th:block layout:fragment="conteudo">
+  <div class="container">
+    <div class="row mt-4">
+      <div class="col-12 d-flex justify-content-between fade-up">
+        <h1 class="font-weight-bold">Tipos de Vínculos</h1>
+        <a class="btn btn-primary btn-2x btn-circle btn-md-auto ripple-effect align-self-center" th:href="@{form}">
+          <i class="fas fa-plus fa-xs mr-md-2"></i>
+          <span class="d-none d-md-inline-block">Cadastrar</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="row mt-5">
+      <div class="col-12">
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Tipo de Usuário</th>
+              <th>Caminho no AD</th>
+              <th>Grupo de Permissão</th>
+              <th class="text-right" style="min-width: 140px;">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:class="${(tipoVinculo.tipoUsuario == T(br.ufrn.imd.acesso.enums.EnumTipoUsuario).SERVIDOR or tipoVinculo.tipoUsuario == T(br.ufrn.imd.acesso.enums.EnumTipoUsuario).DISCENTE) ? 'text-muted' : 'text-dark'}" th:each="tipoVinculo, iStat : ${tipoVinculoLista}" class="fade-up v-delay-1" th:styleappend="|--animation-order: ${2 + iStat.index}|">
+              <td th:text="${tipoVinculo.nome}"></td>
+              <td th:text="${tipoVinculo.tipoUsuario.codigo}"></td>
+              <td th:text="${tipoVinculo.caminho}"></td>
+              <td th:text="${tipoVinculo.grupo}"></td>
+              <td class="text-right" style="min-width: 90px;">
+                <th:block>
+	                <a class="btn btn-outline-primary btn-circle border-0 d-inline-flex align-self-center p-2 mb-1" th:href="@{'/admin/tipoVinculo/' + ${tipoVinculo.id}} + '/editar'" title="Editar"><i class="las la-edit fa-lg"></i></a>
+	                <a  th:if="${!(tipoVinculo.tipoUsuario == T(br.ufrn.imd.acesso.enums.EnumTipoUsuario).SERVIDOR or tipoVinculo.tipoUsuario == T(br.ufrn.imd.acesso.enums.EnumTipoUsuario).DISCENTE)}" onclick="return confirm($(this), 'Deseja excluir esse tipo de vínculo?');" class="btn btn-outline-primary btn-circle border-0 d-inline-flex align-self-center p-2 mb-1 ml-2" th:href="@{'/admin/tipoVinculo/' + ${tipoVinculo.id}}+ '/remover'" title="Excluir"><i class="las la-trash fa-lg"></i></a>
+             	</th:block>
+               </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</th:block>
+
+<th:block layout:fragment="js">
+</th:block>
+</body>
+</html>

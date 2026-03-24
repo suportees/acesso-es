@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" th:lang="${#locale.language}" 
+	layout:decorate="~{layout/layout-externo}">
+<head>
+	<title>Cadastro concluído</title>
+</head>
+<body>
+	<th:block layout:fragment="content">
+		<div th:if="${usuarioAD.login}" th:object="${usuarioAD}" class="container mb-5">
+
+			<!-- Dados do usuário -->
+			<div class="row flex-grow-1 pb-3 p-sm-3 p-md-2 pb-md-5 mt-md-0">
+				<div class="discente-info col-12">
+					<th:block th:insert="~{fragments/components/usuario-detalhes}"></th:block>
+				</div>
+			</div>
+
+			<div class="container-fluid dados-form-wrapper p-4 d-flex justify-content-center">
+				<a th:href="@{/}" class="btn btn-primary px-4">
+					<i class="fas fa-sign-out-alt mr-1"></i>
+					Sair
+				</a>
+			</div>
+		</div>
+	</th:block>
+
+	<th:block layout:fragment="js">
+		<script th:src="@{/vendor/jqueryMask/jquery.mask.js}"></script>
+		
+		<script type="text/javascript">
+			$(document).ready(function () {
+				$('#cpf').mask('000.000.000-00', { reverse: true });
+			});
+		</script>
+	</th:block>
+</body>
+</html>

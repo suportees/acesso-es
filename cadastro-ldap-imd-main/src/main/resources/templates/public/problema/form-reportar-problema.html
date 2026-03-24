@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout-externo}">
+<head>
+	<title>Enviar Feedback</title>
+	<link rel="stylesheet" th:href="@{/css/layout-externo-invertido.min.css}">
+
+	<style>
+		html body .content .scene-wrapper .wireframe-scene::before {
+			background-image: url('img/feedback_scene.svg');
+		}
+	</style>
+</head>
+<body>
+	<th:block layout:fragment="content">
+		<div layout:insert="layout_pagina_inicial" th:remove="tag">
+		
+			<th:block layout:fragment="column-content">
+
+				<div class="ml-lg-3 px-sm-5 px-md-0 pl-md-3 pt-md-5">
+
+					<h4 class="text-center text-md-left text-light">Relatar um problema</h4>
+					<p class="text-light pt-3">Informe, abaixo, qualquer problema que tenha encontrado no sistema. Agradecemos a sua ajuda!</p>
+
+					<form id="form2" th:action="@{/form-reportar-problema}" method="POST" th:object=${problema}>
+						<div class="form-group">
+							<input type="text" id="nome" placeholder="Nome" name="nome" class="form-control shadow-sm" required>
+							<ul th:if="${#fields.hasErrors('nome')}" class="list-unstyled">
+								<li class="text-danger" th:each="err : ${#fields.errors('nome')}" th:text="${err}"></li>
+							</ul>
+						</div>
+						<div class="form-group">
+							<input type="email" id="email" placeholder="E-mail" name="email" class="form-control shadow-sm" required>
+							<ul th:if="${#fields.hasErrors('email')}" class="list-unstyled">
+								<li class="text-danger" th:each="err : ${#fields.errors('email')}" th:text="${err}"></li>
+							</ul>
+						</div>
+						<div class="form-group">
+							<input type="text" id="matricula" placeholder="Matrícula" name="matricula" class="form-control shadow-sm" required>
+							<ul th:if="${#fields.hasErrors('matricula')}" class="list-unstyled">
+								<li class="text-danger" th:each="err : ${#fields.errors('matricula')}" th:text="${err}"></li>
+							</ul>
+						</div>
+						<div class="form-group">
+							<input type="text" id="curso" placeholder="Curso" name="curso" class="form-control shadow-sm">
+							<ul th:if="${#fields.hasErrors('curso')}" class="list-unstyled">
+								<li class="text-danger" th:each="err : ${#fields.errors('curso')}" th:text="${err}"></li>
+							</ul>
+						</div>
+						<div class="form-group">
+							<input type="text" name="titulo" placeholder="Assunto" class="form-control shadow-sm" required>
+							<ul th:if="${#fields.hasErrors('titulo')}" class="list-unstyled">
+								<li class="text-danger" th:each="err : ${#fields.errors('titulo')}" th:text="${err}"> </li>
+							</ul>
+						</div>
+						<div class="form-group">
+							<textarea name="descricao" class="form-control shadow-sm" rows="3" placeholder="Descreva o problema" required></textarea>
+							<ul th:if="${#fields.hasErrors('descricao')}" class="list-unstyled">
+								<li class="text-danger" th:each="err : ${#fields.errors('descricao')}" th:text="${err}"> </li>
+							</ul>
+						</div>
+
+						<div class="d-flex flex-column flex-sm-row mt-3">
+				
+						<input id="btn-submit" 
+							data-callback='onSubmit' 
+							data-action='submit'
+							th:data-sitekey="${@environment.getProperty('google.recaptcha.site')}" 
+							type="submit" 
+							class="btn btn-primary shadow px-4 g-recaptcha" 
+							value="Reportar" 
+							title="É necessário preencher todos os campos obrigatórios para prosseguir"/>
+							<a th:href="@{/}" class="btn btn-light shadow px-4 mt-2 mt-sm-0 ml-sm-3">Voltar</a>
+						</div>
+					</form>
+				</div>
+			</th:block>
+		</div>
+	</th:block>
+
+	<th:block layout:fragment="js">
+		<script src="https://www.google.com/recaptcha/api.js"></script>
+		<script type="text/javascript">		  	
+		  	 function onSubmit(token) {
+		  		if($("#form2")[0].checkValidity()){
+		  			document.getElementById("form2").submit();
+		  		}else{
+		  			$("#form2")[0].reportValidity();
+		  		}
+	  	     }
+	  	</script>
+	</th:block> 
+</body>
+</html>

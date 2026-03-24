@@ -1,0 +1,11 @@
+
+
+
+#
+# Igonora esses diretórios no momento de formar a imagem do docker
+#
+# @author Jadson Santos - jadson.santos@ufrn.br
+# @since  16/09/2021
+#
+
+**/target

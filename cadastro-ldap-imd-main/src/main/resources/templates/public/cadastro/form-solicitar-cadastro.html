@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" th:lang="${#locale.language}"
+	layout:decorate="~{layout/layout-externo}">
+
+<head>
+	<title>Solicitar cadastro</title>
+</head>
+
+<body>
+	<th:block layout:fragment="content">
+		<div th:object="${usuarioAD}" class="container mb-5">
+
+			<!-- Dados importados do usuário -->
+			<div class="row flex-grow-1 pb-3 p-sm-3 p-md-2 pb-md-5 mt-md-0" th:if="${usuarioAD?.hasVinculoSigaa()}">
+				<div class="discente-info col-12">
+					<th:block th:insert="~{fragments/components/usuario-detalhes}"></th:block>
+				</div>
+			</div>
+
+			<!-- Submissão do documento -->
+			<div class="rounded bg-white shadow-sm">
+				<div class="container-fluid dados-form-wrapper pb-4 pb-md-0">
+					<div class="pt-3 p-md-4 p-lg-5">
+						<h2 class="font-dosis text-center py-4 pt-md-0">
+							Solicitação de cadastro <span th:if="${tipoVinculoNome != null && tipoVinculoNome != ''}" th:text="| - ${tipoVinculoNome}|"></span>
+						</h2>
+
+						<div class="alert alert-warning align-items-center align-items-lg-start d-flex flex-column flex-lg-row mb-5"
+							role="alert"
+							th:if="${usuarioAD?.hasVinculoSigaa()}">
+							<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+								<symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+									<path
+										d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z">
+									</path>
+								</symbol>
+							</svg>
+
+							<svg class="flex-shrink-0 mb-2 mb-lg-0 mr-lg-3 mt-lg-2" width="24" height="24" role="img"
+								aria-label="Danger:">
+								<use xlink:href="#exclamation-triangle-fill"></use>
+							</svg>
+
+							<th:block th:if="${usuarioAD.isServidor()}">
+								Você não está vinculado na unidade do Metrópole Digital. Para proceder com o cadastro,
+								anexe algum documento que comprove seu vínculo com alguma atividade realizada no IMD.
+							</th:block>
+							<th:block th:if="${usuarioAD.isDiscente()}">
+								Este vínculo não possui matrícula em nenhum dos cursos com acesso pré-aprovado, pelo
+								IMD, aos laboratórios. Para proceder com o cadastro, anexe documento que comprove seu
+								vínculo com alguma disciplina ministrada no IMD (atestado de matrícula).
+							</th:block>
+						</div>
+
+						<!-- dados-form -->
+						<form enctype="multipart/form-data" id="form-solicitar-cadastro" method="post" th:object="${usuarioAD}" th:data-site-key="${@environment.getProperty('google.recaptcha.site')}" th:action="@{/enviar-solicitacao-cadastro}">
+							<input type="hidden" th:field="*{login}">
+							<input type="hidden" th:field="*{matricula}">
+							<input type="hidden" th:field="*{curso}">
+							<input type="hidden" th:field="*{nivel}">
+							<input type="hidden" th:field="*{idCurso}">
+							<input type="hidden" th:field="*{cpf}">
+							
+							<input type="hidden" th:field="*{idApi}">
+							<input type="hidden" th:field="*{atualizarCadastro}">
+							<input type="hidden" th:field="*{dn}">
+							<input type="hidden" th:field="*{urlFotoApi}">
+							<input type="hidden" th:field="*{cargo}">
+
+							<th:block th:if="${usuarioAD.hasVinculoSigaa()}">
+								<input type="hidden" th:field="*{nome}">
+								<input type="hidden" name="tipoVinculoId" th:value="${usuarioAD.tipoVinculo.id}">
+							</th:block>
+
+							<th:block th:if="${usuarioAD.hasNotVinculoSigaa()}"
+								th:insert="~{fragments/components/dados-usuario-externo}"></th:block>
+
+							<div class="form-row">
+								<div class="form-group col-12 col-md-6 pr-2">
+									<label for="email">E-mail</label>
+									<input id="email" th:field="*{email}" class="form-control" type="email" placeholder="Insira seu e-mail" required th:readonly="${semVinculo == true}">
+								</div>
+
+								<div class="form-group col-12 col-md-6 pl-2">
+									<label for="arquivo-identidade" th:text="${usuarioAD.hasNotVinculoSigaa() ? 'Documento oficial com foto (png, jpeg, pdf) *': 'Documento (png, jpeg, pdf)'}">
+										
+									</label>
+									<div class="form-group custom-file">
+										<input id="arquivo-identidade" type="file" th:placeholder="${usuarioAD.hasNotVinculoSigaa() ? 'RG, CNH, Passaporte, etc' : 'Selecione um arquivo'}"
+											class="custom-file-input" name="documento-identidade" th:required="${usuarioAD.hasNotVinculoSigaa()} ? 'required' : null"/>
+										<label id="label-arquivo-identidade" for="arquivo-identidade" onchange="upload_check()"
+											class="custom-file-label" data-browse="Procurar..." th:text="${usuarioAD.hasNotVinculoSigaa() ? 'RG, CNH, Passaporte, etc' : 'Selecione um arquivo'}"></label>
+										<span class="form-text" style="font-size: 14px;">
+									      Tamanho máximo: 3MB
+									    </span>
+									</div>
+								</div>
+							</div>
+							<div class="form-row">
+								<div class="form-group col-12 col-md-6 pr-2">
+									<label for="arquivo-comprovante">Comprovante de necessidade de acesso</label>
+									<div class="form-group custom-file">
+										<input id="arquivo-comprovante" type="file" placeholder="Selecione um arquivo"
+											class="custom-file-input" name="documento-comprovante" th:required="${usuarioAD.hasNotVinculoSigaa()} ? 'required' : null"/>
+										<label id="label-arquivo-comprovante" for="arquivo-comprovante" onchange="upload_check()"
+											class="custom-file-label" data-browse="Procurar...">Selecione um arquivo</label>
+										<span class="form-text" style="font-size: 14px;">
+												Ex.: atestado, declaração, banner de divulgação de evento, etc.
+										</span>
+									</div>
+								</div>
+							</div>
+							<div class="form-group mt-4">
+								<label for="observacao">Por que você precisa de acesso?</label>
+								<textarea id="observacao" name="observacao" maxlength="255" rows="3"
+									class="form-control" placeholder="Descreva um pouco mais sobre o motivo para o acesso aos computadores." required></textarea> 
+							</div>
+							<div class="row d-flex justify-content-center mt-4">
+								<a th:if="${session.listaUsuarioAD?.size() > 1}"
+								   th:href="@{'/escolher-vinculo/' + ${usuarioAD.cpf} + '/' + ${usuarioAD.tipoVinculo.id} + '?voltar=true'}"
+									class="btn btn-light px-4 mr-3">Voltar</a>
+								<a th:if="${session.listaUsuarioAD?.size() <= 1}" th:href="@{/}"
+									class="btn btn-light px-4 mr-3">Voltar</a>
+								<div class="d-flex flex-column flex-sm-row">
+									<input id="btn-submit" type="submit" class="btn btn-primary shadow px-4" value="Solicitar cadastro">
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</th:block>
+
+	<th:block layout:fragment="js">
+		<script th:src="@{/vendor/jqueryMask/jquery.mask.js}"></script>
+		<script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
+
+		<!-- Google reCAPTCHA -->
+		<script th:src="|https://www.google.com/recaptcha/api.js?render=${@environment.getProperty('google.recaptcha.site')}|" async defer></script>
+
+		<script type="text/javascript">
+			$(document).ready(function () {
+				bsCustomFileInput.init();
+
+				$('p#cpf').mask('000.000.000-00', {reverse: true});
+
+				var uploadFieldDocOficial = document.getElementById("arquivo-identidade");
+				var uploadFieldComprovante = document.getElementById("arquivo-comprovante");
+
+				uploadFieldDocOficial.onchange = checkSize;
+				uploadFieldComprovante.onchange = checkSize;
+			});
+
+			function checkSize() {
+				if (this.files[0].size > 3145728) {
+					this.value = "";
+
+					$(this).siblings().closest("label").html("Selecione um arquivo")
+					Swal.fire({
+						icon: 'warning',
+						title: "Aviso",
+						text: "Arquivo muito grande (>3MB)",
+					});
+				}
+			}
+		</script>
+
+		<script type="text/javascript">
+			// Enviar
+			const form = document.getElementById('form-solicitar-cadastro')
+			form.addEventListener('submit', function (event) {
+				grecaptcha.ready(function() {
+					try {
+						grecaptcha
+						.execute(form.dataset.siteKey, {action: 'submit'})
+						.then(function(token) {
+							let captchaResponse = document.createElement('input')
+							captchaResponse.setAttribute('type', 'hidden')
+							captchaResponse.setAttribute('name', 'g-recaptcha-response')
+							captchaResponse.setAttribute('value', token)
+							form.appendChild(captchaResponse)
+							form.submit()
+						});
+					} catch(err) {
+						console.error(err)
+						swalErro('Ops!', 'Erro ao verificar o reCAPTCHA.')
+					}
+				});
+				event.preventDefault();
+			})
+		</script>
+	</th:block>
+</body>
+
+</html>

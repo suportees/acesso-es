@@ -1,0 +1,42 @@
+@import '../utilities/breakpoints';
+
+
+/* Função do Bootstrap para retornar um breakpoint */
+@function breakpoint-min($name, $breakpoints: $twbs-grid-breakpoints) {
+  $min: map-get($breakpoints, $name);
+  @return if($min != 0, $min, null);
+}
+
+/* 
+Media query de min-width do Bootstrap
+utilizando os breakpoints referenciados pelos seus nomes (sm, md, lg...) 
+*/
+@mixin media-breakpoint-up($name, $breakpoints: $twbs-grid-breakpoints) {
+  $min: breakpoint-min($name, $breakpoints);
+  @if $min {
+    @media (min-width: $min) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+/* Função para criar variantes de classes para cada breakpoint */
+@mixin responsive-variants($class, $types...) {
+  @each $type in $types {
+    &.#{$class}-#{$type} {
+      @content($type);
+    }
+  }
+  
+  @each $name, $breakpoint in $twbs-grid-breakpoints {
+    @media (min-width: $breakpoint) {
+      @each $type in $types {
+        &.#{$class}-#{$name}-#{$type} {
+          @content($type);
+        }
+      }
+    }
+  }
+}

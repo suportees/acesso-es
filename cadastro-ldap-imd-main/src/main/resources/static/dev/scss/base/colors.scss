@@ -1,0 +1,137 @@
+$colors: (
+  "black": #000,
+  "black-10": rgba(0, 0, 0, 0.1),
+  "black-20": rgba(0, 0, 0, 0.2),
+  "black-30": rgba(0, 0, 0, 0.3),
+  "black-40": rgba(0, 0, 0, 0.4),
+  "black-50": rgba(0, 0, 0, 0.5),
+  "black-60": rgba(0, 0, 0, 0.6),
+  "black-70": rgba(0, 0, 0, 0.7),
+  "black-80": rgba(0, 0, 0, 0.8),
+  "black-90": rgba(0, 0, 0, 0.9),
+  "white": #fff,
+  "white-10": rgba(255, 255, 255, 0.1),
+  "white-20": rgba(255, 255, 255, 0.2),
+  "white-30": rgba(255, 255, 255, 0.3),
+  "white-40": rgba(255, 255, 255, 0.4),
+  "white-50": rgba(255, 255, 255, 0.5),
+  "white-60": rgba(255, 255, 255, 0.6),
+  "white-70": rgba(255, 255, 255, 0.7),
+  "white-80": rgba(255, 255, 255, 0.8),
+  "white-90": rgba(255, 255, 255, 0.9),
+  "transparent": transparent,
+  
+  // Alto contraste
+  "high-contrast-background": #000,
+  "high-contrast-foreground": #fff,
+  "high-contrast-action": limegreen,
+
+  // Personalizado
+  "surface": #e7eff4,
+  "surface-lighter": #f2f6f8,
+  "surface-darker": #dee8ed,
+  "decorative-surface": #e5f5ff,
+  "decorative-surface-lighter": #f2faff,
+  "decorative-surface-darker": #ccebff,
+  "primary": #0191b0,
+  "primary-lighter": #01a6cb,
+  "primary-darker": #017c98,
+  "secondary": #00364b,
+  "secondary-lighter": #01647a,
+  "secondary-darker": #001b2d,
+);
+
+
+
+
+/* Classes */
+
+@each $key, $color in $colors {
+  /* backgrounds */
+  .bg-#{$key} {
+    background-color: $color !important;
+  }
+  .bg-#{$key}-focusable {
+    background-color: $color !important;
+  }
+
+  /* borders */
+  .border-#{$key} {
+    border-color: $color !important;
+  }
+  .border-#{$key}-focusable {
+    border-color: $color !important;
+  }
+
+  /* texts */
+  .text-#{$key} {
+    color: $color !important;
+  }
+  .text-#{$key}-focusable {
+    color: $color !important;
+  }
+
+  /* High contrast mode versions */
+  .high-contrast {
+    /* backgrounds */
+    .bg-#{$key} {
+      background-color: #{map-get($colors, "high-contrast-background")} !important;
+    }
+    .bg-#{$key}-focusable {
+      background-color: #{map-get($colors, "high-contrast-action")} !important;
+    }
+
+    /* borders */
+    .border-#{$key} {
+      border-color: #{map-get($colors, "high-contrast-foreground")} !important;
+    }
+    .border-#{$key}-focusable {
+      border-color: #{map-get($colors, "high-contrast-action")} !important;
+    }
+
+    /* texts */
+    .text-#{$key} {
+      color: #{map-get($colors, "high-contrast-foreground")} !important;
+    }
+    .text-#{$key}-focusable {
+      color: #{map-get($colors, "high-contrast-action")} !important;
+    }
+  }
+}
+
+
+
+
+/* CSS Variables */
+
+@each $key, $color in $colors {
+  :root {
+    --#{$key}: #{$color};
+
+    /* backgrounds */
+    --bg-#{$key}: #{$color};
+    --bg-#{$key}-focusable: #{$color};
+
+    /* borders */
+    --border-#{$key}: #{$color};
+    --border-#{$key}-focusable: #{$color};
+
+    /* texts */
+    --text-#{$key}: #{$color};
+    --text-#{$key}-focusable: #{$color};
+    
+    .high-contrast {
+      /* backgrounds */
+      --bg-#{$key}: #{map-get($colors, "high-contrast-background")};
+      --bg-#{$key}-focusable: #{map-get($colors, "high-contrast-action")};
+
+      /* borders */
+      --border-#{$key}: #{map-get($colors, "high-contrast-foreground")};
+      --border-#{$key}-focusable: #{map-get($colors, "high-contrast-action")};
+
+      /* text */
+      --text-#{$key}: #{map-get($colors, "high-contrast-foreground")};
+      --text-#{$key}-focusable: #{map-get($colors, "high-contrast-action")};
+    }
+  }
+}

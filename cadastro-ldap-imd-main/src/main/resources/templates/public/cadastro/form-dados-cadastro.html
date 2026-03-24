@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" th:lang="${#locale.language}"
+	layout:decorate="~{layout/layout-externo}">
+
+<head>
+	<title>Definição da senha</title>
+	<th:block th:insert="~{fragments/components/requisitos-senha :: style}"></th:block>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+	<style>
+		#email-prepend>div {
+			border-top-left-radius: 1.5rem !important;
+			border-bottom-left-radius: 1.5rem !important;
+		}
+	</style>
+</head>
+
+<body>
+	<th:block layout:fragment="content">
+		<div th:if="${usuarioAD.login}" th:object="${usuarioAD}" class="container mb-5">
+
+			<!-- Dados do usuário -->
+			<div class="row flex-grow-1 pb-3 p-sm-3 p-md-2 pb-md-5 mt-md-0">
+				<div class="discente-info col-12">
+					<th:block th:insert="~{fragments/components/usuario-detalhes(reduzido='true')}"></th:block>
+				</div>
+			</div>
+
+			<!-- Informar a senha -->
+			<div class="rounded bg-white shadow-sm">
+				<div class="container-fluid dados-form-wrapper pb-4 pb-md-0">
+					<div class="pt-3 p-md-4 p-lg-5">
+						<h2 class="font-dosis text-center pt-4 pt-md-0">
+							Confirme seu e-mail e defina sua senha
+						</h2>
+						<p class="text-center mb-4">Essa senha servirá para logar nos computadores do IMD</p>
+						<!-- dados-form -->
+						<div class="row justify-content-center">
+							<div class="col-12 col-lg-8">
+								<form id="form" method="post" th:object="${usuarioAD}"
+									th:action="@{/processar-cadastro}">
+									<input type="hidden" th:field="*{id}">
+									<input type="hidden" th:field="*{ativo}">
+									<input type="hidden" th:field="*{login}">
+									<input type="hidden" th:field="*{matricula}">
+									
+									<input type="hidden" th:field="*{curso}">
+									<input type="hidden" th:field="*{nivel}">
+									<input type="hidden" th:field="*{idCurso}">
+									<input type="hidden" th:field="*{cpf}">
+									<input type="hidden" th:field="*{possuiVinculoIMD}">
+									<input type="hidden" th:field="*{nome}">
+									<input type="hidden" th:field="*{dn}">
+									<input type="hidden" th:field="*{idApi}">
+									<input type="hidden" th:field="*{nomeEmpresa}">
+									<input type="hidden" th:field="*{atualizarCadastro}">
+									<input type="hidden" th:field="*{dataExpiraCadastro}">
+									<input type="hidden" th:field="*{urlFotoApi}">
+									<input type="hidden" th:field="*{cargo}">
+									<input type="hidden" name="tipoVinculoId" th:value="${usuarioAD.tipoVinculo?.id}">
+
+									<th:block th:if="${usuarioAD.isServidor()}">
+										<div class="form-row">
+											<div class="col-sm-6 pb-2">
+												<select class="form-control" id="selectUnidades" name="unidadeId"
+													required>
+													<option value="">Selecione uma unidade</option>
+													<option th:each="u: ${unidadeLista}" th:value="${u.id}"
+														th:text="${u.nome}"></option>
+												</select>
+											</div>
+											<div class="col-sm-6 pb-2" id="div-setores">
+												<select style="display: none;" class="form-control" id="selectSetores"
+													name="setorId" required>
+													<option value="">Selecione um setor</option>
+													<option th:each="s: ${setorLista}" th:value="${s.id}"
+														th:text="${s.nome}"></option>
+												</select>
+												<input type="text" id="setorNome" name="setorNome" class="form-control"
+													style="display: none;" disabled="true" placeholder="Setor" required>
+											</div>
+										</div>
+
+										<div class="form-row mb-4">
+											<div class="col-sm-6 pb-2">
+												<input type="text" id=sala th:field="*{sala}" class="form-control"
+													placeholder="Sala de trabalho" required>
+											</div>
+											<div class="col-sm-6 pb-2">
+												<input type="text" id=ramal th:field="*{ramal}" class="form-control"
+													placeholder="Ramal">
+											</div>
+										</div>
+									</th:block>
+									<div class="form-row">
+										<div class="col-12 pb-2">
+											<div class="input-group mb-2">
+												<div id="email-prepend" class="input-group-prepend">
+													<div class="input-group-text">E-mail</div>
+												</div>
+												<input type="email" id=email th:field="*{email}" class="form-control"
+													placeholder="Insira seu e-mail" required>
+											</div>
+											<span class="invalid-feedback d-block" th:if="${#fields.hasErrors('email')}"
+												th:text="${#fields.errors('email')}"></span>
+										</div>
+									</div>
+									<div class="form-row">
+										<div class="col-12 col-sm-6 pb-2 pb-sm-0">
+											<div class="input-group">
+												<input id="senha" type="password" minlength="8" th:field="*{senha}"
+													class="input form-control" placeholder="Nova senha" required>
+												<div class="input-group-append">
+													<span class="password input-group-text"
+														onclick="passwordShowHide('senha');">
+														<i class="iconEye fas fa-eye" id="show_eye_senha"></i>
+														<i class="iconEye fas fa-eye-slash d-none" id="hide_eye_senha"></i>
+													</span>
+												</div>
+											</div>
+										</div>
+										<div class="col-12 col-sm-6 pb-2 pb-sm-0">
+											<div class="input-group">
+												<input id="confirma-senha" minlength="8" type="password"
+													class="input form-control" placeholder="Confirme a senha" required>
+												<div class="input-group-append">
+													<span class="password input-group-text"
+														onclick="passwordShowHide('confirma-senha');">
+														<i class="iconEye fas fa-eye" id="show_eye_confirma-senha"></i>
+														<i class="iconEye fas fa-eye-slash d-none" id="hide_eye_confirma-senha"></i>
+													</span>
+												</div>
+											</div>
+											<small class="text-danger senhas-diferentes ml-2" style="display: none;">As
+												senhas não correspondem</small>
+										</div>
+									</div>
+									<div class="form-row small mt-3">
+										<div class="col-12">
+											<th:block
+												th:insert="~{fragments/components/requisitos-senha :: requisitos}">
+											</th:block>
+										</div>
+									</div>
+									<div class="row d-flex justify-content-center mt-4">
+										<a th:if="${session?.listaUsuarioAD?.size() > 1}"
+										   th:href="@{'/escolher-vinculo/' + ${usuarioAD.cpf} + '/' + ${usuarioAD.tipoVinculo.id} + '?voltar=true'}"
+											class="btn btn-light px-4 mr-3">Voltar</a>
+										<a th:if="${session?.listaUsuarioAD?.size() <= 1}" th:href="@{/}"
+											class="btn btn-light px-4 mr-3">Voltar</a>
+										<input type="submit" value="Salvar" class="btn btn-primary px-4"
+											title="É necessário preencher todos os campos obrigatórios para prosseguir">
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</th:block>
+
+	<th:block layout:fragment="js">
+		<script th:src="@{/vendor/jqueryMask/jquery.mask.js}"></script>
+		<th:block th:insert="~{fragments/components/requisitos-senha :: scripts}"></th:block>
+
+		<script type="text/javascript">
+			function processarSelectUnidade() {
+				var text = $("#selectUnidades option:selected").text();
+				switch (text) {
+					case "CIVT":
+						$("#selectSetores").prop("disabled", false);
+						$("#selectSetores").show();
+						$("#setorNome").hide();
+						$("#setorNome").prop("disabled", true);
+						$("#div-setores").show();
+						break;
+					case "OUTROS":
+						$("#selectSetores").prop("disabled", true);
+						$("#setorNome").prop("disabled", false);
+						$("#selectSetores").hide();
+						$("#setorNome").show();
+						$("#div-setores").show();
+						break;
+					default:
+						$("#selectSetores").prop('disabled', true);
+						$("#setorNome").prop("disabled", true);
+						$("#setorNome").hide();
+						$("#div-setores").hide();
+				}
+			}
+
+			function formIsValid() {
+				return true;
+				let camposObrigatorios = {};
+				let todosPreenchidos = false;
+
+				// Verifica todos os required ...
+				$('[required]').each(function () {
+					// ... que estejam visíveis e habilitados
+					if (window.getComputedStyle(this).display !== 'none' && this.disabled === false) {
+						camposObrigatorios[this.id] = (this.value.trim().length > 0 && this.checkValidity()) ? true : false;
+					}
+				});
+
+				// Verifica se nenhum foi marcado com false no laço acima
+				todosPreenchidos = Object.values(camposObrigatorios).filter(e => {return e === false}).length === 0;
+
+				if (todosPreenchidos && ($("#senha").val() === $("#confirma-senha").val())) {
+					$('input[type=submit]').prop('disabled', false);
+					return true;
+				} else {
+					$('input[type=submit]').prop('disabled', true);
+					return false;
+				}
+			}
+
+
+			$(document).ready(function () {
+				$('#cpf').mask('000.000.000-00', {reverse: true});
+
+				processarSelectUnidade();
+				$("#selectUnidades").on('input', processarSelectUnidade);
+
+				// Analisa o form a cada alteração que houver nos campos
+				$('select, input[type=text], input[type=email], input[type=password]').on('input', formIsValid);
+
+				// Inicializa o fragmento de requisitos de senha
+				initRequisitosSenha($("#senha"), $("#confirma-senha"));
+
+				$("#form").submit(function (event) {
+					if ($("#senha").val() == $("#confirma-senha").val()) {
+						return;
+					}
+					event.preventDefault();
+					alert("As senhas não se correspondem")
+				});
+			});
+		</script>
+	</th:block>
+</body>
+
+</html>

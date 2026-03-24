@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/layout-externo}">
+
+<head>
+	<title>Erro</title>
+	<style>
+		body {
+			backdrop-filter: saturate(0);
+			-webkit-backdrop-filter: saturate(0);
+		}
+
+		nav.navbar {
+			display: none;
+		}
+
+		footer {
+			display: none;
+		}
+	</style>
+</head>
+
+<body>
+	<th:block layout:fragment="content">
+		<div class="align-items-center d-flex flex-column justify-content-center w-100">
+			<div class="text-center bg-white shadow-sm p-5" style="border-radius: 1rem;">
+				<img th:src="@{/img/error-logo.svg}" class="w-50">
+				<h1 class="font-dosis text-center mt-5">Ops! Houve uma falha no sistema</h1>
+				
+				<div class="d-flex flex-column flex-sm-row justify-content-sm-center mt-4">
+					<a href="form-reportar-problema" class="btn btn-primary px-4 mb-2 mb-sm-0 mr-sm-4">Reportar um problema</a>
+					<a th:href="@{/}" class="btn btn-primary px-4">Página inicial</a>
+				</div>
+			</div>
+		</div>
+	</th:block>
+</body>
+</html>

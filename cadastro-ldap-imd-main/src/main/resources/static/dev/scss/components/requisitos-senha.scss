@@ -1,0 +1,52 @@
+.requisitos-senha {
+  overflow: hidden;
+
+  &.show {
+      .requisitos-container {
+          transform: translateY(0);
+      }
+  }
+
+  .requisitos-container {
+      transform: translateY(-150%);
+      transition: transform .2s ease-out;
+
+      .requisitos {
+          list-style-type: none;
+          margin-left: 2.5em;
+          padding-left: 0;
+      
+          > li {
+              position: relative;
+              transition: color .2s;
+      
+              &::before {
+                  content: '\f111';
+                  font-family: 'Font Awesome 5 Free';
+                  font-weight: 900;
+                  position: absolute;
+                  left: -2em;
+                  text-align: center;
+                  width: 2em;
+                  line-height: inherit;
+              }
+      
+              &.true {
+                  color: #0191b0;
+      
+                  &::before {
+                      content: '\f00c';
+                  }
+              }
+      
+              &.false {
+                  color: #dc3545;
+      
+                  &::before {
+                      content: '\f00d';
+                  }
+              }
+          }
+      }
+  }
+}

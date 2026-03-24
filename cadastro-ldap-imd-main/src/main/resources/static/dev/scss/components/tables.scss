@@ -1,0 +1,111 @@
+@import '../base/colors';
+
+
+.table {
+  border-collapse: separate;
+  border-spacing: 0 .6rem;
+  
+  thead {
+    tr {
+      th {
+        color: var(--text-secondary);
+        border-top: none;
+        border-bottom: none;
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      border-radius: .7rem;
+      transition: box-shadow .2s ease-out;
+
+      &:hover {
+        box-shadow: 0 4px 11px 0 rgba(37, 44, 97, .05), 0 1px 3px 0 rgba(38, 41, 63, 0.1);
+      }
+
+      &.linha-clicavel {
+        td {
+          padding: 0;
+        }
+
+        td:not(.coluna-opcoes) {
+          position: relative;
+
+          > a {
+            display: block;
+            padding: 1.6rem;
+            color: var(--text-black-80);
+            text-decoration: none;
+
+            &::after {
+              position: absolute;
+              top: 0;
+              right: 0;
+              bottom: 0;
+              left: 0;
+              z-index: 1;
+              pointer-events: auto;
+              content: "";
+            }
+          }
+        }
+      }
+
+      td {
+        color: var(--text-black-80);
+        padding: 1.6rem;
+        background-color: var(--bg-white);
+        border-top: 1px solid var(--border-transparent);
+        border-bottom: 1px solid var(--border-transparent);
+
+        &:first-child {
+          border-top-left-radius: .7rem;
+          border-bottom-left-radius: .7rem;
+          border-left: 1px solid var(--border-transparent);
+        }
+
+        &:last-child {
+          border-top-right-radius: .7rem;
+          border-bottom-right-radius: .7rem;
+          border-right: 1px solid var(--border-transparent);
+        }
+        
+        &.coluna-opcoes {
+          padding: 0;
+          padding-left: 0.4em;
+          vertical-align: middle;
+          position: relative;
+
+          > a {
+            &::after {
+              content: '';
+              position: absolute;
+              top: 0;
+              right: 0;
+              bottom: 0;
+              left: 0;
+              pointer-events: auto;
+            }
+          }
+
+          .opcoes-wrapper {
+            position: relative;
+            pointer-events: none;
+
+            > form {
+              display: inline-block;
+            }
+  
+            > *:not(form),
+            > form > * {
+              display: inline-flex;
+              margin: .25rem 0 .25rem .5rem;
+              pointer-events: auto;
+            }
+          }
+        }
+      }
+    }
+  }
+}

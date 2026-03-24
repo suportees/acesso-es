@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout-externo}" th:with="animatedBg=true">
+<head>
+</head>
+
+<body>
+	<th:block layout:fragment="content">
+		<div layout:insert="layout_pagina_inicial" th:remove="tag">
+			<th:block layout:fragment="column-content">
+				<div class="px-sm-5 px-md-0">
+					<h4 class="text-center text-md-left fade-up v-delay-4 mb-4 ml-md-5" style="--animation-order: 1;">
+						Faça seu cadastro para ter acesso aos computadores do <span class="text-primary-darker text-nowrap">Metrópole Digital</span>
+					</h4>
+					<div class="botoes d-flex flex-column flex-sm-row justify-content-center justify-content-md-start fade-up v-delay-4 ml-md-5" style="--animation-order: 2;">
+						<a href="verificar-vinculo" class="btn btn-primary ripple-effect px-4">Realizar cadastro</a>
+						<a href="form-esqueceu-senha" class="btn btn-light shadow-sm mt-2 mt-sm-0 ml-sm-3">Redefinir senha</a>
+					</div>
+				</div>
+			</th:block>
+		</div>
+	</th:block>
+	<th:block layout:fragment="js">
+		<script th:inline="javascript">
+			// Blob animation depois de carregar o svg do blob
+			let blobSrc = window.getComputedStyle(document.body).backgroundImage.match(/\((.*?)\)/)[1].replace(/('|")/g,'');
+			let img = new Image();
+			img.onload = function() {
+				document.body.classList.add('play-blob-animation');
+			};
+			img.src = blobSrc;
+			if(img.conplete) img.onload();
+		</script>
+	</th:block>
+</body>
+</html>

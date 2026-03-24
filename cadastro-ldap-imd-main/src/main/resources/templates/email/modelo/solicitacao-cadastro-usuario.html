@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{email/template}">
+<body>
+  <th:block layout:fragment="conteudo">
+    <p>Você enviou uma solicitação de cadastro para acessar os serviços de TI do Instituto Metrópole Digital.</p>
+    <p>A Diretoria de TI do IMD já está analisando sua solicitação e, em breve, enviaremos um e-mail com os dados para dar prosseguimento ao cadastro.</p>
+    <br>
+    <p>Confirme seus dados:</p>
+    <br>
+    <table cellspacing="0" cellpadding="0" border="0">
+      <tbody>
+        <tr>
+          <td style="padding-right: 12px"><strong>Nome:</strong></td>
+          <td>[[${usuarioAD.nome}]]</td>
+        </tr>
+
+        <th:block th:insert="~{email/fragmentos/dados-solicitante}"></th:block>
+      </tbody>
+    </table>
+    <br>
+    <p>Em caso de dúvida, favor procurar o atendimento na Direitoria de TI.</p>
+  </th:block>
+</body>
+</html>

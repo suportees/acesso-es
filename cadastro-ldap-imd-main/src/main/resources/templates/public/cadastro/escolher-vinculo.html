@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" th:lang="${#locale.language}" 
+	layout:decorate="~{layout/layout-externo}">
+<head>
+	<title>Escolha do vínculo</title>
+</head>
+<body>
+	<th:block layout:fragment="content">
+		<div class="container mb-5">
+			<div class="row justify-content-center mt-5 mt-lg-3">
+				<div class="col-12 col-md-10 col-lg-8">
+					<h2 class="text-center font-dosis font-weight-bold">Escolha o vínculo</h2>
+					<form method="get" th:action="@{/processar-escolher-vinculo}" class="card shadow border-0 p-4 mt-5">
+						<div class="form-check py-1" th:each="usuarioAD, status: ${session.listaUsuarioAD}">
+							<input type="radio" class="btn-radio" th:id="${status}" name="usuarioADRadio" th:value="${status.index}" required>
+							<label th:for="${status}">
+								<span th:if="${usuarioAD.isDiscente()}">
+									<span class="font-weight-bold">[[ ${usuarioAD.matricula} ]]</span>
+									<br>
+									<span>[[ ${usuarioAD.curso} ]]</span>
+								</span>
+								<span th:if="${usuarioAD.isServidor()}">
+									<span class="font-weight-bold">[[ ${usuarioAD.matricula} ]]</span>
+									<br>
+									<span>[[ ${usuarioAD.descricaoVinculo} ]]</span>
+								</span>
+							</label>
+						</div>
+						<div class="d-flex flex-column flex-sm-row justify-content-center mt-2">
+							<button type="submit" class="btn btn-primary order-sm-2 px-4">Prosseguir</button>
+							<a th:href="@{/processar-logout}" class="btn btn-light order-sm-1 px-4 mt-2 mt-sm-0 mr-sm-2">Voltar</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</th:block>
+</body>
+</html>

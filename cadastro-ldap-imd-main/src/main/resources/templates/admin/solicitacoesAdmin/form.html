@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout-interno}">
+<head>
+	<title>Editar Usuário</title>
+</head>
+
+<body>
+	<th:block layout:fragment="conteudo">
+		<div class="container-fluid">
+			<div class="row mt-4">
+				<div class="col-12">
+					<h1 class="font-weight-bold"
+					th:insert="~{fragments/components/show-in-animation :: page-title}">
+						<th:block th:fragment="text">
+							Editar Usuário
+						</th:block>
+					</h1>
+				</div>
+			</div>
+
+			<div class="row mt-5">
+				<div class="col-12">
+					<th:block th:insert="~{fragments/components/show-in-animation :: page-content}">
+						<th:block th:fragment="content">
+							<form th:action="@{/admin/solicitacoesAdmin/salvar}" th:object="${usuario}" method="POST" class="pb-4">
+								<input type="hidden" th:field="*{id}" class="form-control" id="id">
+								
+								<div class="form-group">
+									<label class="form-label" for="nome">Nome</label>
+									<input type="text" th:field="*{pessoa.nome}" class="form-control col-sm-9 col-md-7 col-xl-5" id="nome" disabled>
+								</div>
+						
+								<div class="form-group">
+									<label class="form-label" for="permissao">Permissões</label>
+									</br>
+									<select id="permissao" class="js-example-basic-multiple col-sm-9 col-md-7 col-xl-5" name="states[]" multiple="multiple" th:field="*{permissoes}"required>
+										<option th:value="1">Administrador</option>
+										<option th:value="2">Gestor Parque</option>
+									</select>
+								</div>
+								
+								<div class="form-group d-flex mt-4">
+									<button class="btn btn-primary ripple-effect" role="button" type="submit">Salvar</button>
+									<button type="button" th:onclick="voltarPagina([[@{/admin/setor/listar}]])" class="btn btn-light ml-3">Cancelar</button>
+								</div>
+							</form>
+						</th:block>
+					</th:block>
+				</div>
+			</div>
+		</div>
+	</th:block>
+	<th:block layout:fragment="js">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+		
+			<script type="text/javascript">	
+			$(document).ready(function() {
+  				 $('.js-example-basic-multiple').select2({
+  				    placeholder: "Selecione as permissões",
+  				    allowClear: true
+  				});
+			});
+		</script>
+		
+	</th:block>
+</body>
+</html>

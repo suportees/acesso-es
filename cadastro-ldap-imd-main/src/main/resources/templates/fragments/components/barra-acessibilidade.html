@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head></head>
+
+<body>
+    <div id="accessibility">
+        <div class="container">
+            <div class="row justify-content-between">
+                <div class="col-auto">
+                    <div class="float-left justify-content-start align-items-stretch flex-nowrap  d-none d-lg-flex">
+                        <a class="instituicao" th:href="@{http://www.ufrn.br}" title="UFRN"><img
+                                th:src="@{/img/ufrn_cinza.png}" width="52" /></a>
+                        <a class="instituicao d-none d-lg-block border-left" th:href="@{http://imd.ufrn.br}"
+                            title="Instituto Metrópole Digital">IMD</a>
+                    </div>
+                    <div class="instituicao  dropdown d-lg-none">
+                        <a class="instituicao dropdown-toggle" href="#" id="navbarDropdownMenuMais"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img th:src="@{/img/ufrn_cinza.png}" width="52" />
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuMais">
+                            <a class="dropdown-item" th:href="@{http://www.ufrn.br}">UFRN</a>
+                            <a class="dropdown-item" th:href="@{http://imd.ufrn.br}">IMD</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="d-flex justify-content-end align-items-center h-100">
+                        <a href="#conteudo-pagina" class="sr-only sr-only-focusable"
+                            accesskey="1">[[#{acessibilidade.pularparaconteudo}]] [Alt + 1]</a>
+                        <a href="#menu" class="sr-only sr-only-focusable"
+                            accesskey="2">[[#{acessibilidade.pularparamenu}]] [Alt + 2]</a>
+                        <a href="#" class="btn btn-light btn-onlyicon btn-sm px-3" accesskey="3"
+                            onclick="window.increaseFontSize()" onkeydown="window.increaseFontSize()"
+                            th:title="#{acessibilidade.fontemaior}">+A<span
+                                class="sr-only">[[#{acessibilidade.fontemaior}]] [Alt + 3]</span></a>
+                        <a href="#" class="btn btn-light btn-onlyicon btn-sm px-3" accesskey="4"
+                            onclick="window.resetFontSize()" onkeydown="window.resetFontSize()"
+                            th:title="#{acessibilidade.fontenormal}">A<span
+                                class="sr-only">[[#{acessibilidade.fontenormal}]] [Alt + 4]</span></a>
+                        <a href="#" class="btn btn-light btn-onlyicon btn-sm px-3" accesskey="5"
+                            onclick="window.decreaseFontSize()" onkeydown="window.decreaseFontSize()"
+                            th:title="#{acessibilidade.fontemenor}">-A<span
+                                class="sr-only">[[#{acessibilidade.fontemenor}]] [Alt + 5]</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

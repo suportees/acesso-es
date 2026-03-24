@@ -1,0 +1,63 @@
+@import '../base/animation';
+@import '../base/colors';
+@import '../base/typography';
+@import '../components/button';
+@import '../components/datatables';
+@import '../components/footer';
+@import '../components/form';
+@import '../components/modal';
+@import '../components/scroll-to-top';
+@import '../components/sidebar';
+@import '../components/tables';
+@import '../components/topbar';
+
+
+html {
+    height: 100vh;
+
+    body {
+        min-height: 100%;
+        display: grid;
+        grid-template-rows: minmax(min-content, 100vh) min-content;
+        font-size: 14px;
+        line-height: 20px;
+        font-family: 'Open Sans', sans-serif;
+        background-color: var(--bg-surface);
+        color: var(--text-black-80);
+
+        @include media-breakpoint-up(md) {
+            font-size: initial;
+        }
+
+        h1 { color: var(--text-secondary) }
+
+        .app {
+            display: grid;
+            grid-template-areas: "sidebar header"
+                                 "sidebar stage ";
+
+            grid-template-rows: min-content minmax(auto, 1fr);
+            grid-template-columns: min-content 1fr;
+
+            @include media-breakpoint-up(lg) {
+                grid-template-columns: .4fr .6fr;
+            }
+
+            @include media-breakpoint-up(xl) {
+                grid-template-columns: .25fr .75fr;
+            }
+
+            > .container,
+            > .container-fluid {
+                min-width: 0;
+            }
+
+            .stage {
+                grid-area: stage;
+                position: relative;
+                overflow: hidden;
+                padding: 0 1.6rem 6rem;
+            }
+        }
+    }
+}

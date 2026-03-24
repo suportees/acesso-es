@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout-interno}">
+<head>
+	<title>Cursos</title>
+</head>
+<body>
+	<th:block layout:fragment="conteudo">
+		<div class="container-fluid">
+			<div class="row mt-4">
+				<div class="col-12">
+					<h1 class="font-weight-bold">Cursos</h1>
+				</div>
+			</div>
+			
+			<div class="row mt-5">
+				<div class="col-12">
+					<div class="table-responsive">
+						<table class="table table-striped">
+							<thead>
+								<tr>
+									<th></th>
+									<th>Curso</th>
+									<th>Nível</th>
+									<th>Diretório</th>
+									<th class="text-right">Ações</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="curso, iStat : ${cursoLista}" class="fade-up" th:styleappend="|--animation-order: ${iStat.index}|">
+									<td class="pr-0">
+										<i th:class="${curso.selecionado ? 'fas fa-dot-circle text-success' : 'fas fa-dot-circle text-danger'}" th:title="${curso.selecionado ? 'Liberado' : 'Bloqueado'}"></i>
+									</td>
+									<td th:text="${curso.nome}"></td>
+									<td th:text="${curso.nivelDescricao}"></td>
+									<td>
+										<p th:text="${curso.caminho}"></p>
+									</td>
+									<td class="text-right" style="min-width: 90px;">
+											<a class="btn btn-outline-primary btn-circle border-0 d-inline-flex align-self-center p-2 mb-1" th:onclick="return confirmarBloqueio($(this), [[${curso.nome}]])" th:href="@{/admin/curso/desativar(id=${curso.idSinfo})}" th:if="${curso.selecionado}" title="Bloquear">
+												<i class="las la-lock la-lg"></i>
+											</a>
+											<button class="btn btn-outline-primary btn-circle border-0 d-inline-flex align-self-center p-2 mb-1" data-toggle="modal" data-target="#caminho-modal" data-opcao="liberar" th:data-nome="${curso.nome}" th:data-nivel="${curso.nivel}" th:data-nivel-descricao="${curso.nivelDescricao}" th:data-idSinfo="${curso.idSinfo}" th:if="${!curso.selecionado}" title="Liberar">
+												<i class="las la-unlock la-lg"></i>
+											</button>
+											<button type="button" th:if="${curso.caminho}" class="btn btn-outline-primary btn-circle border-0 d-inline-flex align-self-center p-2 mb-1" data-toggle="modal" data-target="#caminho-modal" data-opcao="caminho" th:data-id="${curso.id}" th:data-nome="${curso.nome}" th:data-caminho="${curso.caminho}" th:data-nivel="${curso.nivel}" th:data-nivel-descricao="${curso.nivelDescricao}" th:data-idSinfo="${curso.idSinfo}" title="Alterar diretório">
+												<i class="las la-edit la-lg"></i>
+											</button>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<th:block th:replace="~{fragments/components/modal :: default(
+			id='caminho-modal',
+			formMethod='post',
+			formAction=@{/admin/curso/ativar},
+			modalTitle=~{:: caminhoModalTitle},
+			modalBody=~{:: caminhoModalBody})}">
+			<th:block th:fragment="caminhoModalTitle">Diretório a ser cadastrado no AD</th:block>
+			<th:block th:fragment="caminhoModalBody">
+				<input id="id-sinfo" type="hidden" name="id"></input>
+				<input id="input-nome-curso" type="hidden" name="nome"></input>
+				<input id="input-nivel-curso" type="hidden" name="nivel"></input>
+
+				<table class="w-100">
+					<tbody>
+						<tr>
+							<td class="form-label pt-3 pr-3 pb-0">Curso:</td>
+							<td id="cell-nome-curso" class="pl-3 pt-3"></td>
+						</tr>
+						<tr>
+							<td class="form-label pt-3 pr-3">Nível:</td>
+							<td id="cell-nivel-curso" class="pl-3"></td>
+						</tr>
+						<tr>
+							<td class="form-label pt-3 pr-3">Diretório:</td>
+							<td>
+								<input id="caminho-curso" name="caminho" type="text" class="col-12 form-control" placeholder="Ex.: IMD/Alunos/BTI/BTI_2020" required></input>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</th:block>
+		</th:block>
+	</th:block>
+
+
+	<th:block layout:fragment="js">
+		<script th:inline="javascript">
+			function confirmarBloqueio(item, nome) {
+				let titulo = 'Deseja bloquear o acesso para esse curso?';
+				let texto = `<span class="form-label mr-2">Curso:</span> ${nome}`;
+				return confirm(item, titulo, texto);
+			}
+
+			$(document).ready(function () {
+					$("#caminho-modal").on('show.bs.modal', function(event) {
+						let button = event.relatedTarget;
+						let opcao = button.dataset.opcao;
+						
+						if (opcao === 'liberar') {
+							$("#form").prop("action", "ativar");
+							$('#caminho-curso').val('');
+						} else if (opcao === 'caminho') {
+							$("#form").prop("action", "editar");
+							$('#caminho-curso').val(button.dataset.caminho);
+						}
+						
+						$('#id-sinfo').val(button.dataset.idsinfo);
+						$('#input-nome-curso').val(button.dataset.nome);
+						$('#cell-nome-curso').text(button.dataset.nome);
+						$('#input-nivel-curso').val(button.dataset.nivel);
+						$('#cell-nivel-curso').text(button.dataset.nivelDescricao);
+					});
+					
+					$( "button[type=submit]" ).on( "click", function( event ) {
+					  event.preventDefault();
+					  
+					  $.ajax({
+						  
+							type: 'get',
+							url: '../usuarioAD/validar-ou',
+							data: {
+								'caminho': $("#caminho-curso").val()
+							},
+							success: (data) => {
+								let err = 'erro_operacao';
+								switch(data.status){
+									case "success":
+										$("form").submit();
+										break;
+									case "warning":
+										if(confirm($(this), data.mensagem)){
+											$("form").submit();
+										}
+										break;
+									case "error":
+										Swal.fire("", data.mensagem, "error");
+										break;
+									default:
+										$("form").submit();
+								}
+							}
+						});
+					  
+					});
+			});
+
+		</script>
+	</th:block>
+</body>
+</html>

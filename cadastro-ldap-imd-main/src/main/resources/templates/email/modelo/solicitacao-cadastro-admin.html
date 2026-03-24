@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{email/template}">
+<body>
+  <th:block layout:fragment="conteudo">
+    <p>Existe uma solicitação de cadastro de administrador pendente.</p>
+    <br>
+    <p>Dados do solicitante:</p>
+    <br>
+    <table cellspacing="0" cellpadding="0" border="0">
+      <tbody>
+        <tr>
+          <td style="padding-right: 12px"><strong>Nome:</strong></td>
+          <td>[[${usuario.pessoa.nome}]]</td>
+        </tr>
+        <tr>
+          <td style="padding-right: 12px"><strong>CPF:</strong></td>
+          <td>[[${usuario.pessoa.cpf}]]</td>
+        </tr>
+      </tbody>
+    </table>
+    <br>
+    <br>
+    <table cellspacing="0" cellpadding="0" border="0" style="min-width:100%;">
+      <tbody>
+        <tr>
+          <td style="text-align: center;">
+            <th:block th:insert="email/fragmentos/btn-cta(|${urlSistema}/admin/solicitacoes/listar-solicitacoes|, 'Visualizar no sistema')" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </th:block>
+</body>
+</html>

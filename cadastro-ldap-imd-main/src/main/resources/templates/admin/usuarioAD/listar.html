@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	th:lang="${#locale.language}" 
+	layout:decorate="~{layout/layout-interno}">
+<head>
+	<title>Usuários do AD</title>
+</head>
+
+<body>
+	<th:block layout:fragment="conteudo">
+		<div class="container-fluid">	
+			<div class="row">
+				<div class="col-12 d-flex flex-column flex-md-row justify-content-between fade-up">
+					<h1 class="font-weight-bold mb-3">Usuários cadastrados</h1>
+					<form method="GET" th:action="@{listar}" class="ml-md-5">
+						<div class="d-flex">
+							<input name="q" type="text" class="form-control mr-1 mr-xl-3" minlength="3" placeholder="Pesquise por nome ou login" title="Pesquise por nome ou login">
+							<button class="btn btn-primary btn-circle btn-xl-auto ripple-effect" type="submit">
+								<i class="fas fa-search fa-xs d-xl-none"></i>
+								<span class="d-none d-xl-inline-block">Buscar</span>
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<div class="row mt-5">
+				<div th:if="${usuarioAD.finalizouCadastro}" class="col-12 col-xl-6 fade-up v-delay-1 mb-4" th:style="|--animation-order: ${4 + iStat.index}|" th:each="usuarioAD, iStat : ${usuarioADPage.content}">
+					<div class="d-flex flex-column bg-white border border-transparent w-100 h-100 px-3 pt-4" style="border-radius: 1rem; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.2);">
+						<th:block th:replace="~{fragments/components/card-usuario :: default(
+			                usuarioAD=${usuarioAD},
+			                solicitacao=null)}">
+                        </th:block>
+
+						<hr class="w-100" style="border-color:rgba(0, 0, 0, 0.05)" />
+
+						<div class="row mb-3">
+							<div class="col-12 d-flex align-items-start justify-content-between">
+								<small class="text-secondary-darker mb-2">Cadastrado em: <em>[[${#dates.format(usuarioAD.dataCriacao,'dd/MM/yyyy')}]]</em></small>
+
+								<button type="button" th:if="${usuarioAD.email}" class="btn-sm border-0 btn-info d-inline-block" style="border-radius: 2rem;" data-toggle="modal" data-target="#email-modal" data-opcao="email"
+                                        th:data-id="${usuarioAD.id}"
+                                        th:data-dn="${usuarioAD.dn}"
+                                        th:data-login="${usuarioAD.login}"
+										th:data-email="${usuarioAD.email}"
+										title="Alterar Email">
+									<i class="las la-edit la-lg"></i>
+									Alterar Email
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div th:if="${#lists.isEmpty(usuarioADPage)}">
+					<p>Não foi encontrado nenhum usuário<p>
+				</div>
+			</div>
+		
+			<nav aria-label="Page navigation example" class="mt-2 justify-content-center">
+				<ul class="pagination">
+					<li th:if="${usuarioADPage.getPageable().getPageNumber() > 0}" class="page-item"><a class="page-link bg-white text-primary-focusable" th:href="@{listar(page=${usuarioADPage.getPageable().getPageNumber() - 1})}">Anterior</a></li>
+
+					<li th:if="${usuarioADPage.totalPages > 1}" class="page-item" th:classAppend="${usuarioADPage.getPageable().getPageNumber() == 0 ? 'active' : ''}">
+						<a class="page-link" th:classAppend="${usuarioADPage.getPageable().getPageNumber() == 0 ? 'bg-primary-focusable border-primary-focusable' : 'bg-white text-primary-focusable'}" th:href="@{listar(page=${0})}">
+							1
+						</a>
+					</li>
+					<li class="page-item" th:if="${usuarioADPage.getPageable().getPageNumber() - 2 > 1}">
+							<div class="page-link bg-white text-secondary">
+							...
+							</div>
+					</li>
+					<li th:if="${usuarioADPage.totalPages > 2}" th:each="i: ${#numbers.sequence(T(java.lang.Math).max(usuarioADPage.getPageable().getPageNumber()-2, 1), T(java.lang.Math).min(usuarioADPage.getPageable().getPageNumber()+2, usuarioADPage.totalPages - 2))}" class="page-item" th:classAppend="${usuarioADPage.getPageable().getPageNumber() == i ? 'active' : ''}">
+						<a class="page-link" th:classAppend="${usuarioADPage.getPageable().getPageNumber() == i ? 'bg-primary-focusable border-primary-focusable' : 'bg-white text-primary-focusable'}" th:href="@{listar(page=${i})}">
+							[[${i+1}]]
+						</a>
+					</li>
+					<li class="page-item" th:if="${usuarioADPage.getPageable().getPageNumber() < usuarioADPage.totalPages - 4}">
+						<div class="page-link bg-white text-secondary">
+							...
+							</div>
+					</li>
+					<li th:if="${usuarioADPage.totalPages > 1}" class="page-item" th:classAppend="${usuarioADPage.getPageable().getPageNumber() == usuarioADPage.totalPages - 1 ? 'active' : ''}">
+						<a class="page-link" th:classAppend="${usuarioADPage.getPageable().getPageNumber() == usuarioADPage.totalPages - 1 ? 'bg-primary-focusable border-primary-focusable' : 'bg-white text-primary-focusable'}" th:href="@{listar(page=${usuarioADPage.totalPages - 1})}">
+							[[${usuarioADPage.totalPages}]]
+						</a>
+					</li>
+					<li th:if="${usuarioADPage.getPageable().getPageNumber() < usuarioADPage.totalPages - 1}" class="page-item"><a class="page-link bg-white text-primary-focusable" th:href="@{listar(page=${usuarioADPage.getPageable().getPageNumber() + 1})}">Próximo</a></li>
+				</ul>
+			</nav>
+		</div>
+		<th:block th:replace="~{fragments/components/modal :: default(
+			id='email-modal',
+			formMethod='post',
+			formAction=@{/admin/usuarioAD/email/editar},
+			modalTitle=~{:: emailModalTitle},
+			modalBody=~{:: emailModalBody})}">
+			<th:block th:fragment="emailModalTitle">Email a ser alterado</th:block>
+			<th:block th:fragment="emailModalBody">
+				<input id="id" type="hidden" name="id"></input>
+                <input id="dn" type="hidden" name="dn">
+				<input id="input-login-usuario" type="hidden" name="login"></input>
+
+				<table class="w-100">
+					<tbody>
+					<tr style="border-bottom: solid white 10px;">
+						<td class="form-label pt-3 pr-3 pb-0">Login:</td>
+						<td id="cell-login-usuario" class="pl-3 pt-3"></td>
+					</tr>
+					<tr>
+						<td class="form-label pt-3 pr-3">Email:</td>
+						<td>
+							<input id="email" name="email" type="email" class="col-12 form-control" required></input>
+						</td>
+					</tr>
+					</tbody>
+				</table>
+			</th:block>
+		</th:block>
+
+	</th:block>
+
+	<th:block layout:fragment="js">
+		<script th:src="@{/vendor/jqueryMask/jquery.mask.js}"></script>
+		<script type="text/javascript">
+			function formIsValid() {
+				return true;
+				let campoObrigatorio = {};
+				let preenchido = false;
+
+				// Verifica todos os required ...
+				$('[required]').each(function () {
+					// ... que estejam visíveis e habilitados
+					if (window.getComputedStyle(this).display !== 'none' && this.disabled === false) {
+						campoObrigatorio[this.id] = (this.value.trim().length > 0 && this.checkValidity()) ? true : false;
+					}
+				});
+
+				// Verifica se nenhum foi marcado com false no laço acima
+				preenchido = Object.values(campoObrigatorio).filter(e => { return e === false }).length === 0;
+
+				if (preenchido) {
+					$('input[type=submit]').prop('disabled', false);
+					return true;
+				} else {
+					$('input[type=submit]').prop('disabled', true);
+					return false;
+				}
+			}
+
+			$(document).ready(function () {
+                $('.cpf').mask('000.000.000-00', { reverse: true });
+				$("#email-modal").on('show.bs.modal', function(event) {
+					let button = event.relatedTarget;
+
+					$("#form").prop("action", "editar");
+					$('#email').val(button.dataset.email);
+
+					$('#id').val(button.dataset.id);
+					$('#dn').val(button.dataset.dn);
+					$('#input-login-usuario').val(button.dataset.login);
+					$('#cell-login-usuario').text(button.dataset.login);
+				});
+
+				// Analisa o form a cada alteração que houver nos campos
+				$('input[type=email]').on('input', formIsValid);
+			});
+		</script>
+	</th:block>
+</body>
+</html>

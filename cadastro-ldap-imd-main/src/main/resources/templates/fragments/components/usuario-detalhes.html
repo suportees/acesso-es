@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Detalhes do usuário</title>
+</head>
+
+<body>
+  <th:block th:fragment="usuario-detalhes(reduzido='false')">
+    <div class="usuario-detalhes-wrapper row mt-3">
+      <div class="col-12 col-sm-5 col-md-4 col-xl-3">
+        <div class="row justify-content-center">
+          <div class="col-6 col-sm-12 d-flex justify-content-center">
+            <img th:if="${!#strings.isEmpty(usuarioAD.urlFotoApi)}" th:src="${usuarioAD.urlFotoApi}" class="img-thumbnail border-0 shadow-sm p-0" style="border-radius: 1rem;" width=200 height=200 alt="Foto do Usuário">
+            <img th:if="${#strings.isEmpty(usuarioAD.urlFotoApi)}" th:src="@{/img/doll.svg}" class="img-thumbnail border-0 shadow-sm p-0" style="border-radius: 1rem;" width=200 height=200 alt="Foto do Usuário">
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-7 col-md-8 col-xl-9">
+        <div class="row mt-3 mt-md-0">
+          <div class="col-12">
+            <h1 class="text-primary text-center text-sm-left font-dosis font-weight-bold text-uppercase mb-md-3 mb-lg-4">
+              <span>
+                [[*{#strings.toLowerCase(nome)}]]
+              </span>
+            </h1>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-12 d-flex justify-content-center justify-content-sm-start">
+            <div class="bg-decorative-surface pr-lg-3 pb-lg-3" style="border-radius: 1rem;">
+              <table>
+                <tr>
+                  <td valign="top"><i class="fas fa-at fa-fw" title="Login"></i></td>
+                  <td class="w-100"><p class="text-break m-0 mb-2" th:text="*{login}" title="Login"></p></td>
+                </tr>
+                <tr>
+                  <td valign="top"><i class="fas fa-fingerprint fa-fw mr-1" title="CPF"></i></td>
+                  <td class="w-100"><p class="text-break m-0 mb-2" id="cpf" data-mask="000.000.000-00" th:text="*{cpf}" title="CPF"></p></td>
+                </tr>
+                <tr th:if="${usuarioAD.hasVinculoSigaa()}">
+                  <td valign="top"><i class="fas fa-id-badge fa-fw mr-1" title="Matrícula"></i></td>
+                  <td class="w-100"><p class="text-break m-0 mb-2" th:text="*{matricula}" title="Matrícula"></p></td>
+                </tr>
+                <th:block th:if="${usuarioAD.isDiscente()}">
+                  <tr>
+                    <td valign="top"><i class="fas fa-university fa-fw mr-1" title="Nível"></i></td>
+                    <td class="w-100"><p class="text-break m-0 mb-2" th:text="*{nivelDescricao}" title="Nível"></p></td>
+                  </tr>
+                  <tr>
+                    <td valign="top"><i class="fas fa-graduation-cap fa-fw mr-1" title="Curso"></i></td>
+                    <td class="w-100"><p class="text-break m-0 mb-2" th:text="*{#strings.capitalize(#strings.toLowerCase(curso))}" title="Curso"></p></td>
+                  </tr>
+                </th:block>
+                <th:block th:if="${usuarioAD.hasNotVinculoSigaa()}">
+        		  <tr th:if="*{tipoVinculo} != null and *{#strings.isEmpty(tipoVinculo.nome)} == false">
+                    <td valign="top"><i class="fas fa-city fa-fw mr-1" title="Tipo de Vínculo"></i></td>
+                    <td class="w-100"><p class="text-break m-0 mb-2" th:text="*{#strings.capitalize(#strings.toLowerCase(tipoVinculo.nome))}" title="Tipo de Vínculo"></p></td>
+                  </tr>
+                  <tr th:if="*{nomeEmpresa != null && nomeEmpresa != ''}">
+                    <td valign="top"><i class="fas fa-industry fa-fw mr-1" title="Nome da empresa"></i></td>
+                    <td class="w-100"><p class="text-break m-0 mb-2" th:text="*{nomeEmpresa}" title="Nome da empresa"></p></td>
+                  </tr>
+                </th:block>
+                <th:block th:if="${usuarioAD.isServidor()}">
+                  <tr>
+                    <td valign="top"><i class="fas fa-address-card fa-fw mr-1" title="Cargo"></i></td>
+                    <td class="w-100"><p class="text-break m-0 mb-2" th:text="*{#strings.capitalize(#strings.toLowerCase(cargo))}" title="Cargo"></p></td>
+                  </tr>
+                  <th:block th:if="${#strings.equals(reduzido, 'false')}">
+	                  <tr th:if="*{unidade} != null and *{#strings.isEmpty(unidade.nome)} == false">
+	                    <td valign="top"><i class="fas fa-city fa-fw mr-1" title="Unidade"></i></td>
+	                    <td class="w-100"><p class="text-break m-0 mb-2" th:text="*{#strings.capitalize(#strings.toLowerCase(unidade.nome))}" title="Unidade"></p></td>
+	                  </tr>
+	                  <tr th:if="*{setor} != null and *{#strings.isEmpty(setor.nome)} == false">
+	                    <td valign="top"><i class="fas fa-building fa-fw mr-1" title="Setor"></i></td>
+	                    <td class="w-100"><p class="text-break m-0 mb-2" th:text="*{#strings.isEmpty(setor.nome) ? 'Setor não informado' : #strings.capitalize(#strings.toLowerCase(setor.nome))}" title="Setor"></p></td>
+	                  </tr>
+	                  <tr th:if="*{sala} != null and *{#strings.isEmpty(sala)} == false">
+	                    <td valign="top"><i class="fas fa-door-open fa-fw mr-1" title="Sala"></i></td>
+	                    <td class="w-100"><p class="text-break m-0 mb-2" th:text="*{sala}" title="Sala"></p></td>
+	                  </tr>
+	                  <tr th:if="*{ramal} != null and *{#strings.isEmpty(ramal)} == false">
+	                    <td valign="top"><i class="fas fa-phone fa-fw mr-1" title="Ramal"></i></td>
+	                    <td class="w-100"><p class="text-break m-0 mb-2" th:text="*{ramal}" title="Ramal"></p></td>
+	                  </tr>
+                  </th:block>
+                </th:block>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </th:block>
+</body>
+</html>

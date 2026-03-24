@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout-externo}">
+<head>
+	<title>Esqueci a senha</title>
+	<link rel="stylesheet" th:href="@{/css/layout-externo-invertido.min.css}">
+</head>
+<body>
+	<th:block layout:fragment="content">
+		<div layout:insert="layout_pagina_inicial" th:remove="tag">
+			<th:block layout:fragment="column-content">
+				<div class="px-sm-4 pb-sm-4 px-xl-5 pb-xp-5">
+					<h4 class="text-center text-md-left text-light fade-up mb-xl-4" style="--animation-order: 1;">Redefinir a sua senha</h4>
+					<p class="text-light fade-up pt-3" style="--animation-order: 2;">Informe o seu CPF ou Usuário do SIGAA para seguir com o processo de redefinição de senha</p>
+					<p class="text-light fade-up mt-3 mb-4" style="--animation-order: 2;"><strong>ATENÇÃO:</strong> você estará alterando a senha para qualquer outro serviço onde você se autentica com as credenciais do Acesso IMD.</p>
+
+					<form id="form" th:action="@{/processar-form-esqueceu-senha}" method="POST">
+						<div class="form-group">
+							<input type="text" class="form-control shadow mb-3 mr-lg-3" name="loginOuEmailOuCpf" placeholder="CPF ou Usuário do SIGAA" required>
+						</div>
+						<div class="d-flex flex-column flex-sm-row">
+							<input type="submit" 
+								data-callback='onSubmit' 
+								data-action='submit'
+								th:data-sitekey="${@environment.getProperty('google.recaptcha.site')}" 
+								class="btn btn-primary shadow px-4 g-recaptcha" value="Enviar">
+							<a th:href="@{/}" class="btn btn-light shadow px-4 mt-2 mt-sm-0 ml-sm-3">Cancelar</a>
+						</div>
+					</form>
+				</div>
+			</th:block>
+		</div>
+	</th:block>
+	
+	<th:block layout:fragment="js">
+		<script src="https://www.google.com/recaptcha/api.js"></script>
+		<script type="text/javascript">		  	
+		  	 function onSubmit(token) {
+		  		if($("#form")[0].checkValidity()){
+		  			document.getElementById("form").submit();
+		  		}else{
+		  			$("#form")[0].reportValidity();
+		  		}
+	  	     }
+	  	</script>
+	</th:block> 
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "cadastro-ldap-imd",
+  "version": "1.0.0",
+  "description": "Cadastro de alunos no LDAP do IMD com autenticação na API da Sinfo.",
+  "main": "gulpfile.babel.js",
+  "devDependencies": {
+    "@babel/core": "^7.18.2",
+    "@babel/preset-env": "^7.18.2",
+    "@babel/register": "^7.17.7",
+    "esm": "^3.2.25",
+    "gulp": "^4.0.2",
+    "gulp-babel": "^8.0.0",
+    "gulp-plumber": "^1.2.1",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^5.1.0",
+    "gulp-sourcemaps": "^3.0.0",
+    "gulp-uglify": "^3.0.2",
+    "sass": "^1.52.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "ssh://git@projetos.imd.ufrn.br:4422/desenvolvimento/cadastro-ldap-imd.git"
+  },
+  "keywords": [
+    "imd",
+    "ufrn"
+  ],
+  "author": "DTI - Diretoria de Tecnologia da Informação",
+  "license": "ISC"
+}

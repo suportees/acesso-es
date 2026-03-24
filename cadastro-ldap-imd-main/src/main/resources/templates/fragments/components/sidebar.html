@@ -1,0 +1,69 @@
+<div class="sidebar">
+    <div class="logo-area">
+        <img th:src="@{/img/logo.svg}" class="logo d-none d-lg-block" alt="Logo do Acesso">
+        <img th:src="@{/img/logotipo.svg}" class="logo d-block d-lg-none" alt="Logo do Acesso">
+    </div>
+
+    <ul>
+    	<li th:classappend="${#strings.contains(@requestInfo.uri, '/usuarioAD') ? 'active' : ''}">
+            <a th:href="@{/admin/usuarioAD/listar}">
+                <i class="las la-user-graduate fa-fw"></i>
+               	<span class="d-none d-lg-block">Usuários do AD</span>
+            </a>
+        </li>
+
+  		<li class="d-flex align-items-center justify-content-between" th:classappend="${#strings.contains(@requestInfo.uri, '/solicitacoes/listar-solicitacoes') ? 'active' : ''}">
+			<a th:href="@{/admin/solicitacoes/listar-solicitacoes}" class="flex-grow-1">
+				<span class="fa-layers fa-fw">
+					<i class="las la-bell"></i>
+					<span th:if="${session.countNotificacoes > 0}" th:text=${session.countNotificacoes} class="fa-layers-counter bg-danger fade-in v-delay-1 d-none" style="--animation-order: 40">16</span>
+				</span>
+				<span class="d-none d-lg-block">Solicitações de cadastro</span>
+			</a>
+		</li>
+		
+		<li class="nav-item" th:classappend="${#strings.contains(@requestInfo.uri, '/unidade') ? 'active' : ''}" sec:authorize="hasAuthority(T(br.ufrn.imd.acesso.enums.EnumPapel).ADMIN.getCodigo())">
+			<a class="nav-link" th:href="@{/admin/unidade/listar}">
+				<i class="las la-city fa-fw"></i>
+				<span class="d-none d-lg-block">Unidades</span>
+			</a>
+		</li>
+
+		 <li class="nav-item" th:classappend="${#strings.contains(@requestInfo.uri, '/setor') ? 'active' : ''}" sec:authorize="hasAuthority(T(br.ufrn.imd.acesso.enums.EnumPapel).ADMIN.getCodigo())">
+			<a class="nav-link" th:href="@{/admin/setor/listar}">
+				<i class="las la-building fa-fw"></i>
+			    <span class="d-none d-lg-block">Setores</span>
+			</a>	
+		</li>
+		
+		<li class="nav-item" th:classappend="${#strings.contains(@requestInfo.uri, '/tipoVinculo') ? 'active' : ''}" sec:authorize="hasAuthority(T(br.ufrn.imd.acesso.enums.EnumPapel).ADMIN.getCodigo())">
+			<a class="nav-link" th:href="@{/admin/tipoVinculo/listar}">
+				<i class="las la-id-badge fa-fw"></i>
+				<span class="d-none d-lg-block">Tipos de Vínculos</span>
+			</a>
+		</li>
+		
+		<li class="nav-item" th:classappend="${#strings.contains(@requestInfo.uri, '/curso') ? 'active' : ''}" sec:authorize="hasAuthority(T(br.ufrn.imd.acesso.enums.EnumPapel).ADMIN.getCodigo())">
+			<a class="nav-link" th:href="@{/admin/curso/listar}">
+				<i class="las la-school fa-fw"></i>
+				<span class="d-none d-lg-block">Cursos</span>
+			</a>	
+		</li>
+		
+		<li class="nav-item" th:classappend="${#strings.contains(@requestInfo.uri, '/solicitacoesAdmin') ? 'active' : ''}" sec:authorize="hasAuthority(T(br.ufrn.imd.acesso.enums.EnumPapel).ADMIN.getCodigo())">
+			<a class="nav-link" th:href="@{/admin/solicitacoesAdmin/listar-admin}" >
+				<i class="las la-users fa-fw"></i>
+				<span class="d-none d-lg-block">Usuários do Acesso</span>
+			</a>	
+		</li>
+
+
+		<li class="nav-item" th:classappend="${#strings.contains(@requestInfo.uri, '/dados_configuracao') ? 'active' : ''}" sec:authorize="hasAuthority(T(br.ufrn.imd.acesso.enums.EnumPapel).ADMIN.getCodigo())">
+			<a class="nav-link" th:href="@{/admin/dados_configuracao/form}"  >
+				 <i class="las la-tools fa-fw"></i>
+				 <span class="d-none d-lg-block">Configurações Gerais</span>
+			</a>
+		</li>
+    </ul>
+
+</div>

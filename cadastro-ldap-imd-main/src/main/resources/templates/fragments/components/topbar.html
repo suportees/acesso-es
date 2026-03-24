@@ -1,0 +1,24 @@
+<nav class="navbar navbar-light navbar-expand-lg">
+    <div class="container-fluid justify-content-end">
+        <div class="justify-content-lg-end py-2" id="navbarSupportedContent" th:each="usuarioLogado : ${usuarioLogado}">
+            <ul class="navbar-nav mb-2 mb-lg-0">
+                <li class="nav-item dropdown user-menu">
+                   	<img th:if="${usuarioLogado.urlFotoAPI != null}" class="user-photo mr-2" th:src="${usuarioLogado.urlFotoAPI}"></img>
+                   	<img th:if="${usuarioLogado.urlFotoAPI == null}" class="user-photo mr-2" th:src="@{/img/avatar.png}"></img>
+                   	<a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" 
+                    data-bs-toggle="dropdown" aria-expanded="false" >
+                    [[ ${#lists.size(#strings.arraySplit(usuarioLogado.pessoa.nome, ' '))} == 1 ? ${usuarioLogado.pessoa.nome} : |${#strings.arraySplit(usuarioLogado.pessoa.nome, ' ')[0]} ${#strings.arraySplit(usuarioLogado.pessoa.nome, ' ')[1]}| ]]
+                    </a>
+                   
+                    <ul class="dropdown-menu position-absolute" aria-labelledby="navbarDropdown">
+                        <li>
+                            <a class="dropdown-item" th:href="${@environment.getProperty('urlSistema')+'/processar-logout'}">
+						    	Sair
+						    </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

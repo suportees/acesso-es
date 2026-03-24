@@ -1,0 +1,17 @@
+<th:block th:fragment="page-title">
+  <span class="show-in-slide d-inline-block v-delay-1" th:style="${animationOrder != null} ? |--animation-order: ${animationOrder}| : ''|">
+    <span class="show-in-fade d-inline-block v-delay-1" th:style="${animationOrder != null} ? |--animation-order: ${animationOrder}| : ''|">
+      <span class="show-in-scale d-inline-block v-delay-1" th:style="${animationOrder != null} ? |--animation-order: ${animationOrder}| : ''|">
+        <th:block th:replace="this :: text"></th:block>
+      </span>
+    </span>
+  </span>
+</th:block>
+
+<th:block th:fragment="page-content">
+  <div class="show-in-slide-sm v-delay-1" th:style="${animationOrder != null} ? |--animation-order: ${animationOrder}| : '--animation-order: 9'|">
+    <div class="show-in-fade v-delay-1" th:style="${animationOrder != null} ? |--animation-order: ${animationOrder}| : '--animation-order: 9'|">
+      <th:block th:replace="this :: content"></th:block>
+    </div>
+  </div>
+</th:block>
